@@ -1,50 +1,18 @@
 ---
 const experiences = [
-  {
-    company: "E. Partners Auditores",
-    role: "Frontend Developer",
-    period: "2024 - Presente",
-    description: "Desarrollo de interfaces de usuario para sistemas de auditoría. Optimización de rendimiento y migración de módulos legacy.",
-    tech: ["Angular", "RxJS", "TypeScript", "Sass"]
-  },
-  {
-    company: "Freelance",
-    role: "Web Developer",
-    period: "2023 - Actualidad",
-    description: "Creación de sitios web corporativos y landing pages para clientes internacionales.",
-    tech: ["React", "Node.js", "Tailwind CSS"]
-  }
+  { period: 'Últimos 6 meses · Actualidad', role: 'Desarrollador Full Stack', place: 'Productos y soluciones digitales', description: 'Desarrollo soluciones completas para operación, educación y productos de IA: interfaces, autenticación, APIs, integraciones y despliegue.', stack: 'React · TypeScript · Node.js · Python · SQL' },
+  { period: '2024 · Actualidad', role: 'Frontend Developer', place: 'E. Partners Auditores', description: 'Construcción y mejora de interfaces para sistemas de auditoría, optimizando módulos y experiencias de trabajo complejas.', stack: 'Angular · RxJS · TypeScript · Sass' },
+  { period: '2023 · Actualidad', role: 'Freelance Developer', place: 'Soluciones para empresas', description: 'Convierto necesidades de negocio en experiencias web claras y herramientas que ayudan a equipos a vender, organizarse y tomar decisiones.', stack: 'Frontend · Backend · UX · Deploy' },
 ];
 ---
 
-<section id="experience" class="py-20">
-  <h2 class="mb-12 text-3xl font-bold text-white md:text-4xl text-center md:text-left">Experiencia Laboral</h2>
-  
-  <div class="relative border-l border-white/20 ml-3 md:ml-6 space-y-12">
-    {experiences.map((exp) => (
-      <div class="relative pl-8 md:pl-12">
-        <!-- Dot on the line -->
-        <span class="absolute -left-[5px] top-2 h-3 w-3 rounded-full bg-accent ring-4 ring-background"></span>
-        
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-          <h3 class="text-xl font-bold text-white">{exp.role}</h3>
-          <span class="text-sm text-gray-400 font-mono bg-white/5 px-2 py-1 rounded">{exp.period}</span>
-        </div>
-        
-        <h4 class="text-lg font-medium text-accent mb-4">{exp.company}</h4>
-        
-        <p class="text-gray-400 mb-6 max-w-2xl">
-          {exp.description}
-        </p>
-        
-        <div class="flex flex-wrap gap-2">
-          {exp.tech.map((t) => (
-            <span class="inline-flex items-center rounded-md bg-white/5 px-2 py-1 text-xs font-medium text-gray-300 ring-1 ring-inset ring-white/10">
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    ))}
+<section id="experience" class="py-20 md:py-28">
+  <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p class="section-label">Trayectoria</p><h2 class="mt-4 text-4xl font-semibold tracking-[-.055em] text-white md:text-5xl">Más allá de la pantalla.</h2></div><p class="max-w-sm text-sm leading-6 text-zinc-500">La experiencia reciente une la sensibilidad de frontend con la responsabilidad de entregar un producto completo.</p></div>
+  <div class="divide-y divide-white/10 border-y border-white/10">
+    {experiences.map((exp, index) => <article class="grid gap-5 py-7 transition hover:bg-white/[.025] md:grid-cols-[.7fr_1fr_1.45fr] md:gap-8 md:px-5">
+      <p class="text-xs font-bold uppercase tracking-[.13em] text-zinc-500">{exp.period}</p>
+      <div><p class="text-xl font-semibold tracking-tight text-white">{exp.role}</p><p class="mt-1 text-sm text-[#c6ff45]">{exp.place}</p></div>
+      <div><p class="leading-7 text-zinc-400">{exp.description}</p><p class="mt-4 text-xs font-semibold uppercase tracking-wider text-zinc-500">{exp.stack}</p></div>
+    </article>)}
   </div>
 </section>

@@ -1,0 +1,18 @@
+---
+const solutions = [
+  { number: '01', title: 'Experiencias frontend', text: 'Interfaces rápidas, accesibles y con una identidad que hace fácil entender y usar el producto.' },
+  { number: '02', title: 'Productos full-stack', text: 'Flujos completos con autenticación, APIs, datos e integraciones que sostienen la experiencia.' },
+  { number: '03', title: 'Soluciones para operación', text: 'Herramientas para inventario, backoffice y coordinación que convierten tareas dispersas en procesos claros.' },
+];
+---
+
+<section id="solutions" class="py-20 md:py-28">
+  <div class="mb-12 max-w-2xl"><p class="section-label">Cómo aporto</p><h2 class="mt-4 text-4xl font-semibold tracking-[-.055em] text-white md:text-5xl">Tecnología que encuentra una razón para existir.</h2></div>
+  <div class="grid border-l border-t border-white/10 md:grid-cols-3">
+    {solutions.map((solution) => <article class="group min-h-64 border-b border-r border-white/10 p-6 transition hover:bg-[#c6ff45] hover:text-[#0a1109] md:p-8">
+      <p class="text-sm font-bold text-[#c6ff45] transition group-hover:text-black">{solution.number}</p>
+      <h3 class="mt-14 text-2xl font-semibold tracking-tight text-white group-hover:text-[#0a1109]">{solution.title}</h3>
+      <p class="mt-4 leading-7 text-zinc-400 group-hover:text-[#273024]">{solution.text}</p>
+    </article>)}
+  </div>
+</section>

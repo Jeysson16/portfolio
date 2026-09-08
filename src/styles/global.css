@@ -2,39 +2,15 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-html {
-  font-family: 'Onest Variable', system-ui, sans-serif;
-  background: #0a0a0a;
-  color: #fff;
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #404040;
-}
-
-.text-gradient {
-  background: linear-gradient(to right, #06b6d4, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+:root { color-scheme: dark; }
+html { font-family: 'Onest Variable', 'Inter', system-ui, sans-serif; background: #0a0e0a; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; background: #0a0e0a; }
+::selection { background: #c6ff45; color: #09100a; }
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #0a0e0a; }
+::-webkit-scrollbar-thumb { background: #2b342c; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #c6ff45; }
+.page-grid { background-image: linear-gradient(rgba(198,255,69,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(198,255,69,.035) 1px, transparent 1px), radial-gradient(ellipse 80% 55% at 50% -10%, rgba(94,137,53,.19), transparent 70%); background-size: 48px 48px, 48px 48px, 100% 100%; mask-image: linear-gradient(to bottom, black 0%, transparent 80%); }
+.section-label { color: #c6ff45; font-size: .72rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+.header-scrolled nav { border-color: rgba(198,255,69,.28); box-shadow: 0 14px 42px rgba(0,0,0,.27); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

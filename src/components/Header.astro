@@ -1,46 +1,21 @@
 ---
-import { CopyEmail } from './CopyEmail';
-
 const navItems = [
-  { name: "Sobre Mí", url: "#about" },
-  { name: "Experiencia", url: "#experience" },
-  { name: "Proyectos", url: "#projects" },
+  { name: 'Perfil', url: '#about' },
+  { name: 'Trayectoria', url: '#experience' },
+  { name: 'Soluciones', url: '#solutions' },
+  { name: 'Proyectos', url: '#projects' },
 ];
 ---
 
-<header class="fixed top-0 z-50 w-full px-6 py-4 transition-all duration-300" id="navbar">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-white/5 px-6 py-3 backdrop-blur-md">
-    <a href="/" class="text-xl font-bold tracking-tighter text-white">
-      JS
-    </a>
-    
-    <div class="hidden items-center gap-6 md:flex">
-      {navItems.map((item) => (
-        <a 
-          href={item.url} 
-          class="text-sm font-medium text-gray-300 transition-colors hover:text-white"
-        >
-          {item.name}
-        </a>
-      ))}
-      <CopyEmail client:load />
-    </div>
-
-    <!-- Mobile Menu Button (Simplified for now) -->
-    <button class="md:hidden text-white" aria-label="Menu">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-    </button>
+<header class="fixed top-0 z-50 w-full px-4 py-4 md:px-6" id="navbar">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#0c100d]/80 px-4 py-3 backdrop-blur-xl sm:px-6">
+    <a href="/" class="text-sm font-bold tracking-[-.05em] text-white">JEYSSON<span class="text-[#c6ff45]">.DEV</span></a>
+    <div class="hidden items-center gap-5 lg:flex">{navItems.map((item) => <a href={item.url} class="text-sm font-medium text-zinc-400 transition hover:text-white">{item.name}</a>)}</div>
+    <a href="mailto:contact@jeysson.dev" class="rounded-full border border-white/15 px-3 py-2 text-xs font-bold text-white transition hover:border-[#c6ff45] hover:text-[#c6ff45] sm:px-4">Hablemos <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
 <script>
   const navbar = document.getElementById('navbar');
-  
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar?.classList.add('py-2');
-    } else {
-      navbar?.classList.remove('py-2');
-    }
-  });
+  window.addEventListener('scroll', () => navbar?.classList.toggle('header-scrolled', window.scrollY > 30));
 </script>

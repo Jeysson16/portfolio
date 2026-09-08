@@ -2,15 +2,7 @@
 import { ProjectsGallery } from './ProjectsGallery';
 ---
 
-<section id="projects" class="py-20">
-  <div class="mb-12 text-center md:text-left">
-    <h2 class="text-3xl font-bold text-white md:text-4xl">
-      Proyectos Destacados
-    </h2>
-    <p class="mt-4 text-gray-400 max-w-2xl">
-      Una selección de mis trabajos más recientes en Angular, Flutter y Backend.
-    </p>
-  </div>
-
+<section id="projects" class="py-20 md:py-28">
+  <div class="mb-12 grid gap-6 md:grid-cols-[1fr_.7fr] md:items-end"><div><p class="section-label">Casos seleccionados</p><h2 class="mt-4 text-4xl font-semibold tracking-[-.055em] text-white md:text-5xl">Soluciones con un propósito concreto.</h2></div><p class="text-base leading-7 text-zinc-400">Proyectos donde el diseño, la lógica y la necesidad de una empresa se encuentran. Abre cada caso para conocer su contexto.</p></div>
   <ProjectsGallery client:load />
 </section>

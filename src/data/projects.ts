@@ -2,72 +2,35 @@ export interface Project {
   id: string;
   title: string;
   eyebrow: string;
+  category: 'Freelance' | 'Web' | 'Mobile' | 'IA';
   shortDescription: string;
   fullDescription: string;
   outcome: string;
   image?: string;
   imageAlt?: string;
+  screen: string[];
   tags: string[];
   repoUrl: string;
   demoUrl?: string;
-  accent: 'lime' | 'orange' | 'blue' | 'violet';
+  accent: 'lime' | 'orange' | 'blue' | 'violet' | 'pink';
   featured?: boolean;
 }
 
 export const projects: Project[] = [
-  {
-    id: 'dechy',
-    title: 'DECHY · Operaciones e inventario',
-    eyebrow: 'Solución freelance · Full stack',
-    shortDescription: 'Una plataforma para ordenar el inventario, los accesos y la operación diaria de una empresa.',
-    fullDescription: 'Construí una solución conectada para centralizar el control de inventario y convertir una operación dispersa en un flujo claro: acceso seguro, gestión de información y una base preparada para crecer con el negocio.',
-    outcome: 'Propósito: reducir fricción operativa y dar visibilidad sobre la información que sostiene las decisiones diarias.',
-    image: '/images/projects/dechy-inventory.webp',
-    imageAlt: 'Captura del acceso de la plataforma de inventario DECHY',
-    tags: ['React', 'TypeScript', 'Node.js', 'Inventario'],
-    repoUrl: 'https://github.com/Jeysson16/dechy-inventario',
-    demoUrl: 'https://dechy-inventario.vercel.app',
-    accent: 'lime',
-    featured: true,
-  },
-  {
-    id: 'etral',
-    title: 'ETRAL · Backoffice industrial',
-    eyebrow: 'Solución freelance · Full stack',
-    shortDescription: 'Backoffice para concentrar la operación de planta en una experiencia digital controlada.',
-    fullDescription: 'Desarrollé el acceso y la base de una experiencia de administración para un gemelo digital de ETRAL. La solución prioriza permisos, claridad de información y una interfaz que acompaña procesos de operación industrial.',
-    outcome: 'Propósito: acercar datos y procesos de planta a las personas que necesitan actuar sobre ellos.',
-    image: '/images/projects/etral-backoffice.webp',
-    imageAlt: 'Captura del acceso al backoffice de ETRAL',
-    tags: ['React', 'Full stack', 'Auth', 'Backoffice'],
-    repoUrl: 'https://github.com/Jeysson16/etral-backoffice',
-    demoUrl: 'https://etral-backoffice.vercel.app',
-    accent: 'orange',
-    featured: true,
-  },
-  {
-    id: 'edusync',
-    title: 'EduSync · Aula conectada',
-    eyebrow: 'Producto digital · Full stack',
-    shortDescription: 'Una plataforma educativa que reúne asistencia, entregas, recursos y apoyo de IA.',
-    fullDescription: 'Diseñé y construí una experiencia para conectar estudiantes y docentes en una sola superficie. El producto combina flujos académicos cotidianos con un asistente de estudio basado en Gemini.',
-    outcome: 'Propósito: simplificar la coordinación académica sin añadir otra herramienta más al día a día.',
-    image: '/images/projects/edusync.webp',
-    imageAlt: 'Captura de la página principal de EduSync',
-    tags: ['React', 'Gemini AI', 'UX', 'Education'],
-    repoUrl: 'https://github.com/Jeysson16/edusync',
-    demoUrl: 'https://edusync-ashen.vercel.app',
-    accent: 'blue',
-  },
-  {
-    id: 'nutrivision',
-    title: 'AI NutriVision',
-    eyebrow: 'Producto propio · Inteligencia artificial',
-    shortDescription: 'Análisis nutricional desde una imagen, diseñado como un servicio escalable.',
-    fullDescription: 'Una arquitectura de servicios con FastAPI y Gemini para identificar alimentos y generar información nutricional. El foco fue resolver un problema complejo con una API clara y una base técnica preparada para integraciones.',
-    outcome: 'Propósito: transformar una foto de comida en información útil para hábitos más conscientes.',
-    tags: ['Python', 'FastAPI', 'Gemini AI', 'Docker'],
-    repoUrl: 'https://github.com/Jeysson16/backend-comidas',
-    accent: 'violet',
-  },
+  { id: 'dechy', title: 'DECHY · Operaciones e inventario', eyebrow: 'Solución para empresa', category: 'Freelance', shortDescription: 'Inventario, accesos y operación diaria en una misma plataforma.', fullDescription: 'Solución conectada para centralizar control de inventario, acceso seguro y gestión de información para una operación que necesitaba orden y visibilidad.', outcome: 'Reduce la fricción diaria y ayuda a tomar decisiones con la información al alcance.', image: '/images/projects/dechy-inventory.webp', imageAlt: 'Captura del acceso de la plataforma de inventario DECHY', screen: ['Acceso seguro', 'Inventario', 'Operación'], tags: ['React', 'TypeScript', 'Node.js', 'Inventario'], repoUrl: 'https://github.com/Jeysson16/dechy-inventario', demoUrl: 'https://dechy-inventario.vercel.app', accent: 'lime', featured: true },
+  { id: 'etral', title: 'ETRAL · Backoffice industrial', eyebrow: 'Solución para empresa', category: 'Freelance', shortDescription: 'Backoffice para concentrar la operación de planta en una experiencia digital.', fullDescription: 'Base de administración para el gemelo digital de ETRAL, centrada en permisos, información clara y procesos industriales que requieren control.', outcome: 'Acerca procesos y datos operativos a quienes los necesitan para actuar.', image: '/images/projects/etral-backoffice.webp', imageAlt: 'Captura del acceso al backoffice de ETRAL', screen: ['Acceso protegido', 'Roles', 'Operación'], tags: ['React', 'Auth', 'Backoffice', 'Full stack'], repoUrl: 'https://github.com/Jeysson16/etral-backoffice', demoUrl: 'https://etral-backoffice.vercel.app', accent: 'orange', featured: true },
+  { id: 'edusync', title: 'EduSync · Aula conectada', eyebrow: 'Producto educativo', category: 'Web', shortDescription: 'Asistencia, entregas, recursos y asistencia de IA para estudiantes y docentes.', fullDescription: 'Una experiencia que reúne los flujos académicos cotidianos y un asistente de estudio para evitar que la coordinación se pierda entre herramientas.', outcome: 'Hace más simple seguir el ritmo de una clase desde una sola superficie.', image: '/images/projects/edusync.webp', imageAlt: 'Captura de la página principal de EduSync', screen: ['Estudiante', 'Docente', 'Gemini AI'], tags: ['React', 'Gemini AI', 'UX', 'Education'], repoUrl: 'https://github.com/Jeysson16/edusync', demoUrl: 'https://edusync-ashen.vercel.app', accent: 'blue', featured: true },
+  { id: 'catalogo-jieda', title: 'Catálogo Jieda', eyebrow: 'Comercio digital', category: 'Freelance', shortDescription: 'Catálogo de producto pensado para mostrar marca, categorías y compra con claridad.', fullDescription: 'Frontend de catálogo para una marca comercial, con jerarquía visual y una base de contenido que permite presentar productos de forma consistente.', outcome: 'Da a los productos un escaparate digital claro, reconocible y preparado para conversión.', screen: ['Hero comercial', 'Colecciones', 'Producto'], tags: ['Astro', 'E-commerce', 'UI', 'Responsive'], repoUrl: 'https://github.com/Jeysson16/catalogo-astro', demoUrl: 'https://catalogo-dechy.vercel.app', accent: 'pink' },
+  { id: 'nutrivision', title: 'AI NutriVision', eyebrow: 'Producto de IA', category: 'IA', shortDescription: 'Análisis nutricional desde una foto, construido como servicio escalable.', fullDescription: 'Arquitectura de servicios con FastAPI y Gemini para identificar alimentos y generar información nutricional mediante una API clara.', outcome: 'Convierte una imagen en información práctica para apoyar hábitos más conscientes.', screen: ['Imagen', 'Gemini Vision', 'API nutricional'], tags: ['Python', 'FastAPI', 'Gemini AI', 'Docker'], repoUrl: 'https://github.com/Jeysson16/backend-comidas', accent: 'violet', featured: true },
+  { id: 'enterprise-chat', title: 'Enterprise Real-time Chat', eyebrow: 'Comunicación en tiempo real', category: 'Web', shortDescription: 'Mensajería corporativa modular con comunicación de baja latencia.', fullDescription: 'Frontend Angular y backend .NET con SignalR, autenticación y roles para una experiencia de comunicación reactiva y segura.', outcome: 'Mantiene conversaciones de trabajo ágiles sin perder el control de acceso.', screen: ['Angular', 'SignalR', 'JWT + roles'], tags: ['Angular', '.NET', 'SignalR', 'SQL Server'], repoUrl: 'https://github.com/Jeysson16/chat-frontend', demoUrl: 'https://chat-frontend-rose-theta.vercel.app', accent: 'blue' },
+  { id: 'vivegood', title: 'ViveGood', eyebrow: 'Bienestar móvil', category: 'Mobile', shortDescription: 'Seguimiento de hábitos saludables con arquitectura limpia y enfoque offline-first.', fullDescription: 'Aplicación Flutter con Clean Architecture, BLoC e integración Supabase para mantener los hábitos disponibles incluso cuando no hay conexión.', outcome: 'Convierte objetivos de bienestar en acciones fáciles de seguir desde el móvil.', screen: ['Flutter app', 'BLoC', 'Supabase offline'], tags: ['Flutter', 'Dart', 'BLoC', 'Supabase'], repoUrl: 'https://github.com/Jeysson16/vive-good-app', accent: 'lime' },
+  { id: 'jeytracker', title: 'JeyTracker', eyebrow: 'Productividad móvil', category: 'Mobile', shortDescription: 'Gestor de objetivos y tareas diarias con una arquitectura que facilita crecer.', fullDescription: 'App Flutter para organizar objetivos, tareas y hábitos con una base por capas orientada a mantener el código testeable y escalable.', outcome: 'Ayuda a convertir metas personales en un plan de acción diario.', screen: ['Objetivos', 'Tareas diarias', 'Offline-first'], tags: ['Flutter', 'Dart', 'BLoC', 'SQLite'], repoUrl: 'https://github.com/Jeysson16/JeyTracker', accent: 'violet' },
+  { id: 'restoflow', title: 'RestoFlow Orders', eyebrow: 'Operación móvil', category: 'Mobile', shortDescription: 'Toma de pedidos para restaurantes en un flujo rápido y pensado para sala.', fullDescription: 'Aplicación móvil para comandas, mesas y comunicación con cocina, diseñada para reducir pasos en momentos de alta demanda.', outcome: 'Permite al equipo atender más rápido y cometer menos errores al tomar pedidos.', screen: ['Mesas', 'Comandas', 'Cocina'], tags: ['Flutter', 'Firebase', 'Mobile UX'], repoUrl: 'https://github.com/Jeysson16/AppPedidosRestaurant', accent: 'orange' },
+  { id: 'trackerfit', title: 'TrackerFit', eyebrow: 'Fitness móvil', category: 'Mobile', shortDescription: 'Proyecto móvil enfocado en registrar y acompañar rutinas de bienestar.', fullDescription: 'Aplicación Flutter que explora la construcción de flujos de seguimiento para actividad y objetivos personales.', outcome: 'Ofrece una base simple para visualizar progreso y sostener una rutina.', screen: ['Rutinas', 'Progreso', 'Perfil'], tags: ['Flutter', 'Dart', 'Mobile'], repoUrl: 'https://github.com/Jeysson16/TrackerFit', accent: 'pink' },
+  { id: 'gmanager', title: 'GManager ERP', eyebrow: 'Gestión empresarial', category: 'Web', shortDescription: 'Facturación, clientes y ventas para pequeñas y medianas empresas.', fullDescription: 'Sistema Laravel para administrar ventas, facturas, clientes e inventario con una estructura pensada para operaciones comerciales.', outcome: 'Reúne procesos clave de negocio en una herramienta más ordenada y trazable.', screen: ['Facturación', 'CRM', 'Inventario'], tags: ['PHP', 'Laravel', 'MySQL', 'ERP'], repoUrl: 'https://github.com/Jeysson16/GManager', accent: 'lime' },
+  { id: 'medical', title: 'Medical Results Platform', eyebrow: 'Resultados clínicos', category: 'Web', shortDescription: 'Gestión de resultados y reportes para una experiencia clínica más clara.', fullDescription: 'Plataforma full-stack para administrar resultados, consultas y reportes dinámicos desde una interfaz orientada a información sensible.', outcome: 'Hace más accesible la visualización de resultados y la operación del sistema.', screen: ['Resultados', 'Reportes PDF', 'Panel administrativo'], tags: ['Node.js', 'MongoDB', 'TypeScript', 'SaaS'], repoUrl: 'https://github.com/Jeysson16/medical-system', accent: 'blue' },
+  { id: 'gastrosense', title: 'GastroSense AI', eyebrow: 'Prevención y datos', category: 'IA', shortDescription: 'Predicción de riesgos y planificación de hábitos con aprendizaje automático.', fullDescription: 'Proyecto de prevención de gastritis que estudia hábitos, modelos de predicción y visualización de información de salud.', outcome: 'Explora cómo los datos pueden entregar señales tempranas y recomendaciones útiles.', screen: ['Hábitos', 'Predicción', 'Deep learning'], tags: ['Python', 'TensorFlow', 'ML', 'Data science'], repoUrl: 'https://github.com/Jeysson16/dl-gastroapp', accent: 'pink' },
+  { id: 'neural-task', title: 'NeuralTask AI Core', eyebrow: 'Productividad + IA', category: 'IA', shortDescription: 'Motor experimental para analizar patrones de cumplimiento de tareas.', fullDescription: 'Microservicio de aprendizaje automático para estudiar hábitos de productividad y proponer ajustes a partir de los datos disponibles.', outcome: 'Investiga formas de convertir el historial de tareas en recomendaciones accionables.', screen: ['Datos de tareas', 'Modelo', 'Sugerencias'], tags: ['Python', 'TensorFlow', 'Scikit-learn'], repoUrl: 'https://github.com/Jeysson16/task_ai', accent: 'violet' },
+  { id: 'aprende-eba', title: 'Aprende EBA', eyebrow: 'Educación digital', category: 'Web', shortDescription: 'Experiencia web para acercar contenido y aprendizaje a sus usuarios.', fullDescription: 'Proyecto educativo construido como una interfaz clara para explorar recursos y rutas de aprendizaje.', outcome: 'Busca hacer que el acceso a contenido educativo sea más directo y agradable.', screen: ['Recursos', 'Aprendizaje', 'Comunidad'], tags: ['React', 'Education', 'UI'], repoUrl: 'https://github.com/Jeysson16/aprende-eba', accent: 'orange' },
+  { id: 'api-exercises', title: 'API Exercises', eyebrow: 'Laboratorio técnico', category: 'Web', shortDescription: 'Colección de ejercicios y flujos para practicar consumo de APIs.', fullDescription: 'Espacio de práctica para construir interfaces conectadas a servicios externos y reforzar el manejo de estados de una aplicación web.', outcome: 'Muestra el trabajo de integración detrás de una interfaz que responde a datos reales.', screen: ['Fetch', 'Estados', 'Datos'], tags: ['JavaScript', 'APIs', 'Frontend'], repoUrl: 'https://github.com/Jeysson16/api-exercises', demoUrl: 'https://api-exercises-silk.vercel.app', accent: 'blue' },
 ];

@@ -13,4 +13,8 @@ body { margin: 0; overflow-x: hidden; background: #0a0e0a; }
 .page-grid { background-image: linear-gradient(rgba(198,255,69,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(198,255,69,.035) 1px, transparent 1px), radial-gradient(ellipse 80% 55% at 50% -10%, rgba(94,137,53,.19), transparent 70%); background-size: 48px 48px, 48px 48px, 100% 100%; mask-image: linear-gradient(to bottom, black 0%, transparent 80%); }
 .section-label { color: #c6ff45; font-size: .72rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
 .header-scrolled nav { border-color: rgba(198,255,69,.28); box-shadow: 0 14px 42px rgba(0,0,0,.27); }
+.project-card { transition: border-color .35s ease, box-shadow .35s ease; }
+.project-card:hover { border-color: rgba(198,255,69,.35); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.technical-preview::before { content: ''; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.24) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.24) 1px, transparent 1px); background-size: 20px 20px; mask-image: linear-gradient(to bottom, black, transparent); }
+.technical-preview > * { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

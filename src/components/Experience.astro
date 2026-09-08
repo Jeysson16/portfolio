@@ -1,7 +1,21 @@
 ---
 const experiences = [
   { period: '2026 · Actualidad', role: 'Desarrollador Full Stack', place: 'E. Partners Auditores', description: 'Desarrollo y evolución de módulos para sistemas de auditoría, conectando interfaces, lógica de negocio, APIs y datos en flujos de trabajo complejos.', stack: 'Angular · TypeScript · APIs · SQL' },
-  { period: '2023 · Actualidad', role: 'Freelance Full Stack Developer', place: 'Soluciones para empresas', description: 'Convierto necesidades de negocio en productos completos: desde la interfaz y la experiencia de uso hasta backend, integraciones y despliegue.', stack: 'React · Node.js · Python · SQL · Deploy' },
+  {
+    period: '2023 · Actualidad',
+    role: 'Freelance Full Stack Developer',
+    place: 'Soluciones para empresas y productos propios',
+    description: 'Convierto necesidades de negocio en productos completos: desde la interfaz y la experiencia de uso hasta backend, integraciones y despliegue.',
+    stack: 'React · Node.js · Python · SQL · Deploy',
+    deliveries: [
+      { name: "D' Gilberth", detail: 'Catálogo y flujo de pedido como invitado' },
+      { name: 'GM Stilos', detail: 'Experiencia web para negocio comercial' },
+      { name: 'Jieda', detail: 'Catálogo digital de producto' },
+      { name: 'DECHY', detail: 'Inventario y operación conectada' },
+      { name: 'ETRAL', detail: 'Backoffice para operación industrial' },
+      { name: 'Productos propios', detail: 'EduSync · JeyTracker · TrackerFit · AI NutriVision' },
+    ],
+  },
 ];
 ---
 
@@ -11,7 +25,19 @@ const experiences = [
     {experiences.map((exp, index) => <article class="grid gap-5 py-7 transition hover:bg-white/[.025] md:grid-cols-[.7fr_1fr_1.45fr] md:gap-8 md:px-5">
       <p class="text-xs font-bold uppercase tracking-[.13em] text-zinc-500">{exp.period}</p>
       <div><p class="text-xl font-semibold tracking-tight text-white">{exp.role}</p><p class="mt-1 text-sm text-[#c6ff45]">{exp.place}</p></div>
-      <div><p class="leading-7 text-zinc-400">{exp.description}</p><p class="mt-4 text-xs font-semibold uppercase tracking-wider text-zinc-500">{exp.stack}</p></div>
+      <div>
+        <p class="leading-7 text-zinc-400">{exp.description}</p>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-zinc-500">{exp.stack}</p>
+        {exp.deliveries && <div class="mt-5 border-t border-white/10 pt-4">
+          <p class="text-[11px] font-bold uppercase tracking-[.14em] text-[#c6ff45]">Entregas destacadas</p>
+          <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+            {exp.deliveries.map((delivery) => <li class="rounded-xl border border-white/10 bg-white/[.025] px-3 py-2.5">
+              <p class="text-sm font-semibold text-zinc-200">{delivery.name}</p>
+              <p class="mt-1 text-xs leading-5 text-zinc-500">{delivery.detail}</p>
+            </li>)}
+          </ul>
+        </div>}
+      </div>
     </article>)}
   </div>
 </section>

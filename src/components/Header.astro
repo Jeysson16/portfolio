@@ -7,15 +7,29 @@ const navItems = [
 ];
 ---
 
-<header class="fixed top-0 z-50 w-full px-4 py-4 md:px-6" id="navbar">
+<header class="site-header fixed top-0 z-50 w-full px-4 py-4 md:px-6" id="navbar">
   <nav class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#0c100d]/80 px-4 py-3 backdrop-blur-xl sm:px-6">
     <a href="/" class="text-sm font-bold tracking-[-.05em] text-white">JEYSSON<span class="text-[#c6ff45]">.DEV</span></a>
-    <div class="hidden items-center gap-5 lg:flex">{navItems.map((item) => <a href={item.url} class="text-sm font-medium text-zinc-400 transition hover:text-white">{item.name}</a>)}</div>
+    <div class="hidden items-center gap-1 lg:flex">{navItems.map((item) => <a href={item.url} data-nav-link class="nav-link rounded-full px-3 py-2 text-sm font-medium text-zinc-400 transition">{item.name}</a>)}</div>
     <a href="mailto:contact@jeysson.dev" class="rounded-full border border-white/15 px-3 py-2 text-xs font-bold text-white transition hover:border-[#c6ff45] hover:text-[#c6ff45] sm:px-4">Hablemos <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
 <script>
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => navbar?.classList.toggle('header-scrolled', window.scrollY > 30));
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const sections = links.map((link) => document.querySelector(link.hash)).filter(Boolean) as HTMLElement[];
+  const setActiveLink = (id: string) => {
+    links.forEach((link) => link.classList.toggle('is-active', link.hash === `#${id}`));
+  };
+  const updateHeader = () => navbar?.classList.toggle('header-scrolled', window.scrollY > 30);
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActiveLink((visible.target as HTMLElement).id);
+  }, { rootMargin: '-34% 0px -52% 0px', threshold: [0, .2, .5] });
+
+  sections.forEach((section) => observer.observe(section));
+  links.forEach((link) => link.addEventListener('click', () => setActiveLink(link.hash.slice(1))));
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
 </script>

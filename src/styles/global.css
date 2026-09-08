@@ -12,7 +12,18 @@ body { margin: 0; overflow-x: hidden; background: #0a0e0a; }
 ::-webkit-scrollbar-thumb:hover { background: #c6ff45; }
 .page-grid { background-image: linear-gradient(rgba(198,255,69,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(198,255,69,.035) 1px, transparent 1px), radial-gradient(ellipse 80% 55% at 50% -10%, rgba(94,137,53,.19), transparent 70%); background-size: 48px 48px, 48px 48px, 100% 100%; mask-image: linear-gradient(to bottom, black 0%, transparent 80%); }
 .section-label { color: #c6ff45; font-size: .72rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
-.header-scrolled nav { border-color: rgba(198,255,69,.28); box-shadow: 0 14px 42px rgba(0,0,0,.27); }
+.site-header { animation: header-enter .7s cubic-bezier(.2,.8,.2,1) both; }
+.header-scrolled nav { border-color: rgba(198,255,69,.28); box-shadow: 0 14px 42px rgba(0,0,0,.27); transform: translateY(-2px) scale(.985); }
+.site-header nav { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease, background-color .35s ease; }
+.nav-link { position: relative; isolation: isolate; }
+.nav-link::before { content: ''; position: absolute; inset: 4px 2px; z-index: -1; border-radius: 999px; background: rgba(198,255,69,.12); transform: scale(.72); opacity: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+.nav-link::after { content: ''; position: absolute; bottom: 4px; left: 50%; width: 4px; height: 4px; border-radius: 999px; background: #c6ff45; opacity: 0; transform: translateX(-50%) scale(0); transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+.nav-link:hover { color: #fff; }
+.nav-link:hover::before { opacity: 1; transform: scale(1); }
+.nav-link.is-active { color: #fff; }
+.nav-link.is-active::before { opacity: 1; transform: scale(1); }
+.nav-link.is-active::after { opacity: 1; transform: translateX(-50%) scale(1); }
+@keyframes header-enter { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 .project-card { transition: border-color .35s ease, box-shadow .35s ease; }
 .project-card:hover { border-color: rgba(198,255,69,.35); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
 .technical-preview::before { content: ''; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.24) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.24) 1px, transparent 1px); background-size: 20px 20px; mask-image: linear-gradient(to bottom, black, transparent); }

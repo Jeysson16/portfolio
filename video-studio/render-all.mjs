@@ -7,22 +7,18 @@ const publicVideosDir = resolve(rootDir, 'public', 'videos');
 const outLinkedinDir = resolve(rootDir, 'output', 'videos', 'linkedin-4x5');
 const outLandscapeDir = resolve(rootDir, 'output', 'videos', 'horizontal-16x9');
 
-rmSync(publicVideosDir, { recursive: true, force: true });
-rmSync(outLinkedinDir, { recursive: true, force: true });
-rmSync(outLandscapeDir, { recursive: true, force: true });
-
 mkdirSync(publicVideosDir, { recursive: true });
 mkdirSync(outLinkedinDir, { recursive: true });
 mkdirSync(outLandscapeDir, { recursive: true });
 
+// Re-render all full-product walkthrough videos (keep mobile-suite since it already shows all 3 apps cleanly)
 const items = [
+  { id: 'dechy', stillFrame: 1060 },
+  { id: 'edusync', stillFrame: 1150 },
+  { id: 'catalogo-jieda', stillFrame: 1060 },
+  { id: 'sicom', stillFrame: 615 },
+  { id: 'vivegood', stillFrame: 525 },
   { id: 'showreel', stillFrame: 150 },
-  { id: 'dechy', stillFrame: 460 },
-  { id: 'edusync', stillFrame: 460 },
-  { id: 'sicom', stillFrame: 460 },
-  { id: 'catalogo-jieda', stillFrame: 460 },
-  { id: 'vivegood', stillFrame: 460 },
-  { id: 'mobile-suite', stillFrame: 500 },
 ];
 
 const remotionBin = resolve('node_modules', '.bin', process.platform === 'win32' ? 'remotion.cmd' : 'remotion');
@@ -70,4 +66,4 @@ for (const item of items) {
   ]);
 }
 
-console.log('\nTodos los videos comerciales (con grabación real e identidad propia) se renderizaron correctamente.');
+console.log('\nTodos los videos de RECORRIDO COMPLETO por producto se renderizaron correctamente.');

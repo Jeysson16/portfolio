@@ -18,15 +18,20 @@ export const ProductCommercial: React.FC<ProductCommercialProps> = ({ projectId 
   const cfg = PRODUCT_COMMERCIALS[projectId];
   const { palette } = cfg;
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, durationInFrames } = useVideoConfig();
   const isPortrait = height > width;
 
-  // Timeline (600 frames = 20s @ 30fps):
-  // 0 - 75   (2.5s): Clean Studio Brand Intro (NO portfolio header!)
-  // 75 - 195 (4.0s): 3D Angled Laptop Playing Real Live Video + Clean Side Copy
-  // 195 - 405 (7.0s): Smooth Camera Straighten -> Protagonist Full-Screen Live Walkthrough + Step Cues
-  // 405 - 515 (3.6s): Dual-Device 3D Depth Showcase (Clean modern evolution of ref2!)
-  // 515 - 600 (2.9s): Clean Product Outro + Subtle Developer Signature
+  // Dynamic full-product timeline:
+  // 0 .. 72                              : Clean Brand Intro (2.4s)
+  // 72 .. durationInFrames - 180         : FULL UNCUT Live Recording Walkthrough (3D Angle -> Full Protagonist)
+  // durationInFrames - 180 .. -80        : Dual-Laptop 3D Depth Showcase (3.3s)
+  // durationInFrames - 80 .. end         : Clean Product Outro + Subtle Developer Signature (2.7s)
+  const introLen = 72;
+  const dualLen = 100;
+  const outroLen = 80;
+  const walkthroughLen = Math.max(240, durationInFrames - introLen - dualLen - outroLen);
+  const dualStart = introLen + walkthroughLen;
+  const outroStart = dualStart + dualLen;
 
   return (
     <AbsoluteFill
@@ -37,7 +42,6 @@ export const ProductCommercial: React.FC<ProductCommercialProps> = ({ projectId 
         overflow: 'hidden',
       }}
     >
-      {/* Soft Studio Lighting Orbs (moves gently with camera) */}
       <div
         style={{
           position: 'absolute',
@@ -63,38 +67,49 @@ export const ProductCommercial: React.FC<ProductCommercialProps> = ({ projectId 
         }}
       />
 
-      {/* ACT 1: Clean Brand Intro (0 - 75) */}
-      <Sequence from={0} durationInFrames={75}>
-        <BrandIntro cfg={cfg} isPortrait={isPortrait} />
+      <Sequence from={0} durationInFrames={introLen}>
+        <BrandIntro cfg={cfg} isPortrait={isPortrait} durationInFrames={introLen} />
       </Sequence>
 
-      {/* ACT 2 & 3 CONTINUOUS REAL VIDEO SHOT (75 - 405 = 11 seconds of continuous real live app playback!) */}
-      <Sequence from={75} durationInFrames={330}>
-        <LiveWalkthroughAct cfg={cfg} isPortrait={isPortrait} />
+      <Sequence from={introLen} durationInFrames={walkthroughLen}>
+        <LiveWalkthroughAct
+          cfg={cfg}
+          isPortrait={isPortrait}
+          durationInFrames={walkthroughLen}
+          globalOffset={introLen}
+        />
       </Sequence>
 
-      {/* ACT 4: Dual-Laptop 3D Depth Shot (405 - 515) */}
-      <Sequence from={405} durationInFrames={110}>
-        <DualDepthAct cfg={cfg} isPortrait={isPortrait} />
+      <Sequence from={dualStart} durationInFrames={dualLen}>
+        <DualDepthAct cfg={cfg} isPortrait={isPortrait} durationInFrames={dualLen} />
       </Sequence>
 
-      {/* ACT 5: Clean Studio Outro (515 - 600) */}
-      <Sequence from={515} durationInFrames={85}>
+      <Sequence from={outroStart} durationInFrames={outroLen}>
         <StudioOutro cfg={cfg} isPortrait={isPortrait} />
       </Sequence>
     </AbsoluteFill>
   );
 };
 
-const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean }> = ({ cfg, isPortrait }) => {
+const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean; durationInFrames: number }> = ({
+  cfg,
+  isPortrait,
+  durationInFrames,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { palette } = cfg;
 
   const s1 = spring({ frame, fps, config: { damping: 14, stiffness: 110 } });
   const s2 = spring({ frame: Math.max(0, frame - 10), fps, config: { damping: 14 } });
-  const exit = interpolate(frame, [60, 75], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const exitScale = interpolate(frame, [60, 75], [1, 1.05], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const exit = interpolate(frame, [durationInFrames - 14, durationInFrames], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const exitScale = interpolate(frame, [durationInFrames - 14, durationInFrames], [1, 1.04], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
     <AbsoluteFill
@@ -120,31 +135,29 @@ const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean }
       >
         {cfg.brand}
       </div>
-
       <h1
         style={{
           margin: '18px 0 0',
-          fontSize: isPortrait ? 78 : 74,
+          fontSize: isPortrait ? 72 : 68,
           fontWeight: 800,
-          lineHeight: 1.02,
+          lineHeight: 1.03,
           letterSpacing: '-0.045em',
           maxWidth: isPortrait ? 920 : 980,
           opacity: s1,
-          transform: `translateY(${interpolate(s1, [0, 1], [32, 0])}px)`,
+          transform: `translateY(${interpolate(s1, [0, 1], [30, 0])}px)`,
         }}
       >
         {cfg.tagline}
       </h1>
-
       <p
         style={{
-          margin: '24px 0 0',
-          fontSize: isPortrait ? 28 : 24,
+          margin: '22px 0 0',
+          fontSize: isPortrait ? 27 : 23,
           lineHeight: 1.45,
           color: palette.muted,
           maxWidth: 780,
           opacity: s2,
-          transform: `translateY(${interpolate(s2, [0, 1], [20, 0])}px)`,
+          transform: `translateY(${interpolate(s2, [0, 1], [18, 0])}px)`,
         }}
       >
         {cfg.introSub}
@@ -153,24 +166,27 @@ const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean }
   );
 };
 
-const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean }> = ({
-  cfg,
-  isPortrait,
-}) => {
-  const frame = useCurrentFrame(); // 0 .. 330 (global 75 .. 405)
+const LiveWalkthroughAct: React.FC<{
+  cfg: ProductCommercialConfig;
+  isPortrait: boolean;
+  durationInFrames: number;
+  globalOffset: number;
+}> = ({ cfg, isPortrait, durationInFrames, globalOffset }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { palette } = cfg;
 
   const enter = spring({ frame, fps, config: { damping: 14, stiffness: 95 } });
-  // Smooth camera transition from 3D angled side-shot (frames 0..110) into full protagonist front-shot (frames 110..315)
-  const toFront = spring({ frame: Math.max(0, frame - 108), fps, config: { damping: 16, stiffness: 70 } });
-  const exit = interpolate(frame, [314, 330], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const toFront = spring({ frame: Math.max(0, frame - 98), fps, config: { damping: 16, stiffness: 70 } });
+  const exit = interpolate(frame, [durationInFrames - 16, durationInFrames], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   const sideTextOpacity =
     interpolate(enter, [0, 0.5], [0, 1], { extrapolateRight: 'clamp' }) *
     interpolate(toFront, [0, 0.45], [1, 0], { extrapolateRight: 'clamp' });
 
-  // Camera kinematics on the real laptop playing the live recording
   const laptopW = isPortrait ? 900 : 1040;
   const laptopH = isPortrait ? 506 : 585;
 
@@ -178,27 +194,19 @@ const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: b
     ? interpolate(enter, [0, 1], [-22, -8]) * (1 - toFront)
     : interpolate(enter, [0, 1], [-28, -16]) * (1 - toFront);
   const rotateX = interpolate(enter, [0, 1], [14, 7]) * (1 - toFront);
-  const translateX = isPortrait
-    ? 0
-    : interpolate(toFront, [0, 1], [240, 0]);
-  const translateY = isPortrait
-    ? interpolate(toFront, [0, 1], [185, -10])
-    : interpolate(toFront, [0, 1], [10, -14]);
-  const scale = isPortrait
-    ? interpolate(toFront, [0, 1], [0.92, 1.07])
-    : interpolate(toFront, [0, 1], [0.76, 1.03]);
+  const translateX = isPortrait ? 0 : interpolate(toFront, [0, 1], [240, 0]);
+  const translateY = isPortrait ? interpolate(toFront, [0, 1], [185, -10]) : interpolate(toFront, [0, 1], [10, -14]);
+  const scale = isPortrait ? interpolate(toFront, [0, 1], [0.92, 1.07]) : interpolate(toFront, [0, 1], [0.76, 1.03]);
 
   const sheenProgress = interpolate(frame, [6, 56], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  // Active floating step pill during front walkthrough
-  const globalFrame = frame + 75;
+  const globalFrame = frame + globalOffset;
   const activeCue = cfg.cues.find((c) => globalFrame >= c.fromFrame && globalFrame < c.toFrame);
   const cueLocal = activeCue ? globalFrame - activeCue.fromFrame : 0;
   const cueSpring = spring({ frame: cueLocal, fps, config: { damping: 14 } });
 
   return (
     <AbsoluteFill style={{ opacity: exit, justifyContent: 'center', alignItems: 'center', perspective: 1600 }}>
-      {/* Clean Side/Top Editorial Text (visible during Act 2 angled 3D shot, gracefully exits when camera pushes to full screen) */}
       <div
         style={{
           position: 'absolute',
@@ -219,7 +227,7 @@ const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: b
         <h2
           style={{
             margin: '14px 0 0',
-            fontSize: isPortrait ? 58 : 48,
+            fontSize: isPortrait ? 56 : 46,
             fontWeight: 800,
             lineHeight: 1.05,
             letterSpacing: '-0.045em',
@@ -233,11 +241,10 @@ const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: b
         </p>
       </div>
 
-      {/* Real Live Video Playing Inside 3D Studio Laptop */}
       <LaptopDisplay
         videoFile={cfg.videoFile}
         startFrom={0}
-        clipFrames={cfg.id === 'sicom' ? 270 : 380}
+        clipFrames={cfg.clipFrames}
         width={laptopW}
         height={laptopH}
         rotateY={rotateY}
@@ -250,12 +257,11 @@ const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: b
         showBase={true}
       />
 
-      {/* Minimal Floating Step Caption during full-bleed walkthrough */}
       {activeCue && toFront > 0.7 && (
         <div
           style={{
             position: 'absolute',
-            bottom: isPortrait ? 115 : 28,
+            bottom: isPortrait ? 115 : 26,
             left: '50%',
             transform: `translateX(-50%) translateY(${interpolate(cueSpring, [0, 1], [24, 0])}px)`,
             opacity: cueSpring,
@@ -267,13 +273,13 @@ const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: b
             background: palette.pillBg,
             color: palette.pillText,
             boxShadow: '0 20px 50px rgba(15,23,42,0.28)',
-            maxWidth: isPortrait ? '90%' : '82%',
+            maxWidth: isPortrait ? '90%' : '86%',
             zIndex: 25,
           }}
         >
           <span
             style={{
-              padding: '4px 10px',
+              padding: '4px 11px',
               borderRadius: 99,
               background: palette.accent,
               color: palette.accentText,
@@ -293,17 +299,21 @@ const LiveWalkthroughAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: b
   );
 };
 
-const DualDepthAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean }> = ({
+const DualDepthAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean; durationInFrames: number }> = ({
   cfg,
   isPortrait,
+  durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { palette } = cfg;
 
   const enter = spring({ frame, fps, config: { damping: 14, stiffness: 90 } });
-  const exit = interpolate(frame, [95, 110], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const drift = interpolate(frame, [0, 110], [0, 18]);
+  const exit = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const drift = interpolate(frame, [0, durationInFrames], [0, 16]);
 
   return (
     <AbsoluteFill
@@ -319,7 +329,7 @@ const DualDepthAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean
       <div
         style={{
           textAlign: isPortrait ? 'center' : 'left',
-          maxWidth: isPortrait ? '100%' : 580,
+          maxWidth: isPortrait ? '100%' : 620,
           opacity: enter,
           transform: `translateY(${interpolate(enter, [0, 1], [22, 0])}px)`,
           zIndex: 20,
@@ -334,17 +344,7 @@ const DualDepthAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean
         <p style={{ margin: '10px 0 0', fontSize: isPortrait ? 23 : 19, color: palette.muted }}>{cfg.depthSub}</p>
       </div>
 
-      {/* Two Laptops in Clean 3D Depth */}
-      <div
-        style={{
-          position: 'relative',
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {/* Back Secondary Screen */}
+      <div style={{ position: 'relative', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ position: 'absolute', left: isPortrait ? -40 : 18, top: isPortrait ? 50 : 20, zIndex: 1 }}>
           <LaptopDisplay
             imageFile={cfg.secondaryImage}
@@ -358,12 +358,11 @@ const DualDepthAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean
           />
         </div>
 
-        {/* Front Hero Live Video Screen */}
         <div style={{ position: 'relative', marginLeft: isPortrait ? 90 : 280, marginTop: isPortrait ? 200 : 24, zIndex: 5 }}>
           <LaptopDisplay
             videoFile={cfg.videoFile}
-            startFrom={cfg.id === 'sicom' ? 60 : 180}
-            clipFrames={cfg.id === 'sicom' ? 200 : 240}
+            startFrom={cfg.dualStartFrom}
+            clipFrames={Math.max(180, cfg.clipFrames - cfg.dualStartFrom)}
             width={isPortrait ? 720 : 690}
             height={isPortrait ? 405 : 388}
             rotateY={-11 + drift * 0.15}
@@ -386,49 +385,19 @@ const StudioOutro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean 
   const s = spring({ frame, fps, config: { damping: 14 } });
 
   return (
-    <AbsoluteFill
-      style={{
-        padding: isPortrait ? '0 64px' : '0 100px',
-        justifyContent: 'center',
-        alignItems: 'center',
-        textAlign: 'center',
-      }}
-    >
-      <div
-        style={{
-          opacity: s,
-          transform: `scale(${interpolate(s, [0, 1], [0.94, 1])})`,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 18,
-        }}
-      >
-        <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: '0.22em', color: palette.accent }}>
-          {cfg.brand}
-        </div>
+    <AbsoluteFill style={{ padding: isPortrait ? '0 64px' : '0 100px', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
+      <div style={{ opacity: s, transform: `scale(${interpolate(s, [0, 1], [0.94, 1])})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
+        <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: '0.22em', color: palette.accent }}>{cfg.brand}</div>
         <h2 style={{ margin: 0, fontSize: isPortrait ? 60 : 54, fontWeight: 800, letterSpacing: '-0.045em', maxWidth: 820 }}>
           Pruébalo en producción.
         </h2>
-
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
           {cfg.stack.map((tech) => (
-            <span
-              key={tech}
-              style={{
-                padding: '8px 16px',
-                borderRadius: 999,
-                background: palette.accentSoft,
-                color: palette.accent,
-                fontSize: 15,
-                fontWeight: 700,
-              }}
-            >
+            <span key={tech} style={{ padding: '8px 16px', borderRadius: 999, background: palette.accentSoft, color: palette.accent, fontSize: 15, fontWeight: 700 }}>
               {tech}
             </span>
           ))}
         </div>
-
         <div
           style={{
             marginTop: 8,
@@ -444,7 +413,6 @@ const StudioOutro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean 
         >
           https://{cfg.liveUrl}
         </div>
-
         <div style={{ marginTop: 22, fontSize: isPortrait ? 18 : 15, color: palette.muted, fontWeight: 600 }}>
           Desarrollado por <strong style={{ color: palette.text }}>Jeysson Sánchez</strong> · {cfg.repoShort}
         </div>

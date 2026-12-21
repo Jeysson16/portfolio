@@ -27,28 +27,31 @@ export const RemotionRoot: React.FC = () => {
         height={1350}
       />
 
-      {PRODUCT_IDS.map((projectId) => (
-        <React.Fragment key={projectId}>
-          <Composition
-            id={`${projectId}-landscape`}
-            component={ProductCommercial}
-            durationInFrames={600}
-            fps={30}
-            width={1280}
-            height={720}
-            defaultProps={{ projectId }}
-          />
-          <Composition
-            id={`${projectId}-linkedin`}
-            component={ProductCommercial}
-            durationInFrames={600}
-            fps={30}
-            width={1080}
-            height={1350}
-            defaultProps={{ projectId }}
-          />
-        </React.Fragment>
-      ))}
+      {PRODUCT_IDS.map((projectId) => {
+        const dur = PRODUCT_COMMERCIALS[projectId].durationInFrames;
+        return (
+          <React.Fragment key={projectId}>
+            <Composition
+              id={`${projectId}-landscape`}
+              component={ProductCommercial}
+              durationInFrames={dur}
+              fps={30}
+              width={1280}
+              height={720}
+              defaultProps={{ projectId }}
+            />
+            <Composition
+              id={`${projectId}-linkedin`}
+              component={ProductCommercial}
+              durationInFrames={dur}
+              fps={30}
+              width={1080}
+              height={1350}
+              defaultProps={{ projectId }}
+            />
+          </React.Fragment>
+        );
+      })}
 
       <Composition
         id="mobile-suite-landscape"

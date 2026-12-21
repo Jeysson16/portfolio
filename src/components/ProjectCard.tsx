@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Code2, ExternalLink, Film, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight, Code2, ExternalLink, Film, Image } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Project } from '../data/projects';
 import { ProjectCarousel } from './ProjectCarousel';
@@ -30,9 +30,9 @@ export const ProjectCard = ({ project, onClick, index }: ProjectCardProps) => {
                 <Film size={11} /> Video
               </span>
             )}
-            {project.mockDemoId && (
+            {project.realCaptures && project.realCaptures.length > 1 && (
               <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-200">
-                <SlidersHorizontal size={11} /> Mock
+                <Image size={11} /> {project.realCaptures.length} vistas
               </span>
             )}
           </div>
@@ -65,7 +65,7 @@ export const ProjectCard = ({ project, onClick, index }: ProjectCardProps) => {
             className="inline-flex items-center gap-1.5 text-[#c6ff45] transition hover:text-white"
             aria-label={`Abrir detalles de ${project.title}`}
           >
-            {project.videoUrl || project.mockDemoId ? 'Ver video / demo' : 'Ver caso'} <ArrowUpRight size={16} />
+            {project.videoUrl ? 'Ver video y vistas' : 'Ver caso'} <ArrowUpRight size={16} />
           </button>
           <a
             href={project.repoUrl}

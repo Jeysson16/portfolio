@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const rootDir = resolve('..');
@@ -7,17 +7,22 @@ const publicVideosDir = resolve(rootDir, 'public', 'videos');
 const outLinkedinDir = resolve(rootDir, 'output', 'videos', 'linkedin-4x5');
 const outLandscapeDir = resolve(rootDir, 'output', 'videos', 'horizontal-16x9');
 
+// Clean old mock videos so only authentic project videos remain
+rmSync(publicVideosDir, { recursive: true, force: true });
+rmSync(outLinkedinDir, { recursive: true, force: true });
+rmSync(outLandscapeDir, { recursive: true, force: true });
+
 mkdirSync(publicVideosDir, { recursive: true });
 mkdirSync(outLinkedinDir, { recursive: true });
 mkdirSync(outLandscapeDir, { recursive: true });
 
 const items = [
-  { id: 'showreel', stillFrame: 150 },
-  { id: 'enterprise-chat', stillFrame: 165 },
-  { id: 'dechy', stillFrame: 165 },
-  { id: 'etral', stillFrame: 165 },
-  { id: 'nutrivision', stillFrame: 165 },
-  { id: 'edusync', stillFrame: 165 },
+  { id: 'showreel', stillFrame: 165 },
+  { id: 'dechy', stillFrame: 270 },
+  { id: 'edusync', stillFrame: 410 },
+  { id: 'catalogo-jieda', stillFrame: 400 },
+  { id: 'vivegood', stillFrame: 155 },
+  { id: 'mobile-suite', stillFrame: 500 },
 ];
 
 const remotionBin = resolve('node_modules', '.bin', process.platform === 'win32' ? 'remotion.cmd' : 'remotion');
@@ -32,20 +37,18 @@ for (const item of items) {
   const posterOut = resolve(publicVideosDir, `${item.id}-poster.png`);
   const linkedinOut = resolve(outLinkedinDir, `${item.id}-linkedin-4x5.mp4`);
 
-  // 1. Render 16:9 landscape MP4 (portfolio + LinkedIn Featured / YouTube)
   runRemotion([
     'render',
     'src/index.ts',
     `${item.id}-landscape`,
     landscapeOut,
     '--codec=h264',
-    '--crf=24',
+    '--crf=23',
     '--pixel-format=yuv420p',
     '--log=error',
   ]);
   copyFileSync(landscapeOut, resolve(outLandscapeDir, `${item.id}-16x9.mp4`));
 
-  // 2. Render poster thumbnail for instant web preview
   runRemotion([
     'still',
     'src/index.ts',
@@ -55,17 +58,16 @@ for (const item of items) {
     '--log=error',
   ]);
 
-  // 3. Render 4:5 vertical/feed MP4 optimized for LinkedIn feed
   runRemotion([
     'render',
     'src/index.ts',
     `${item.id}-linkedin`,
     linkedinOut,
     '--codec=h264',
-    '--crf=24',
+    '--crf=23',
     '--pixel-format=yuv420p',
     '--log=error',
   ]);
 }
 
-console.log('\nTodos los videos y posters se renderizaron correctamente.');
+console.log('\nTodos los videos REALES (16:9 y 4:5) y posters se renderizaron correctamente.');

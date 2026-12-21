@@ -7,24 +7,29 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { SHOWCASE_PROJECTS, type ShowcaseProject } from '../data';
+import { REAL_PROJECTS, type RealProjectConfig, type RealScreenSlide } from '../data';
 import { ACCENTS, COLORS, FONT_MONO, FONT_SANS } from '../theme';
-import { MockScreen } from '../components/MockScreens';
+import { Browser3DFrame } from '../components/DeviceFrames';
 
 export type ProjectShowcaseProps = {
-  projectId: ShowcaseProject['id'];
+  projectId: RealProjectConfig['id'];
 };
 
 export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projectId }) => {
-  const project = SHOWCASE_PROJECTS[projectId];
+  const project = REAL_PROJECTS[projectId];
   const accent = ACCENTS[project.accent];
   const frame = useCurrentFrame();
-  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const { width, height, durationInFrames } = useVideoConfig();
   const isPortrait = height > width;
 
   const progress = interpolate(frame, [0, durationInFrames], [0, 100], {
     extrapolateRight: 'clamp',
   });
+
+  const introDuration = 95;
+  const slideDuration = 125; // 3 slides * 125 = 375 frames (4.16s each)
+  const outroStart = introDuration + project.slides.length * slideDuration; // 470
+  const outroDuration = durationInFrames - outroStart; // 130
 
   return (
     <AbsoluteFill
@@ -44,17 +49,17 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projectId }) =
         }}
       />
 
-      {/* Ambient radial glow */}
+      {/* Ambient moving radial glow */}
       <div
         style={{
           position: 'absolute',
-          width: isPortrait ? 780 : 900,
-          height: isPortrait ? 780 : 900,
+          width: isPortrait ? 840 : 960,
+          height: isPortrait ? 840 : 960,
           borderRadius: '50%',
-          background: `radial-gradient(circle, ${accent.glow} 0%, transparent 66%)`,
-          top: -220,
-          right: -180,
-          filter: 'blur(40px)',
+          background: `radial-gradient(circle, ${accent.glow} 0%, transparent 65%)`,
+          top: -260 + Math.sin(frame / 45) * 40,
+          right: -180 + Math.cos(frame / 55) * 50,
+          filter: 'blur(42px)',
         }}
       />
 
@@ -65,11 +70,11 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projectId }) =
           top: 0,
           left: 0,
           right: 0,
-          padding: isPortrait ? '34px 44px' : '24px 48px',
+          padding: isPortrait ? '30px 44px' : '22px 48px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          zIndex: 20,
+          zIndex: 25,
         }}
       >
         <div style={{ fontSize: isPortrait ? 20 : 18, fontWeight: 800, letterSpacing: '-0.04em' }}>
@@ -79,18 +84,19 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projectId }) =
           style={{
             fontSize: 13,
             fontWeight: 700,
-            color: COLORS.muted,
+            color: '#d4d4d8',
             padding: '7px 14px',
             borderRadius: 999,
             border: `1px solid ${COLORS.border}`,
             background: 'rgba(17,22,18,0.85)',
+            fontFamily: FONT_MONO,
           }}
         >
           {project.repoShort}
         </div>
       </div>
 
-      {/* Top progress bar */}
+      {/* Progress Bar */}
       <div
         style={{
           position: 'absolute',
@@ -103,31 +109,38 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projectId }) =
         }}
       />
 
-      {/* SCENE 1: Intro Hook (0 - 95) */}
-      <Sequence from={0} durationInFrames={95}>
+      {/* Scene 1: Problem -> Solution Hook */}
+      <Sequence from={0} durationInFrames={introDuration}>
         <IntroScene project={project} accent={accent} isPortrait={isPortrait} />
       </Sequence>
 
-      {/* SCENE 2: Live Animated Mock UI (95 - 355) */}
-      <Sequence from={95} durationInFrames={260}>
-        <MockUiScene project={project} accent={accent} isPortrait={isPortrait} />
-      </Sequence>
+      {/* Scenes 2-4: Real App Screens with 3D rotations, slides & solution captions */}
+      {project.slides.map((slide, idx) => (
+        <Sequence
+          key={slide.stepLabel}
+          from={introDuration + idx * slideDuration}
+          durationInFrames={slideDuration}
+        >
+          <RealScreenScene
+            slide={slide}
+            project={project}
+            accent={accent}
+            isPortrait={isPortrait}
+            durationInFrames={slideDuration}
+          />
+        </Sequence>
+      ))}
 
-      {/* SCENE 3: Outcomes & Stack (355 - 455) */}
-      <Sequence from={355} durationInFrames={100}>
-        <ImpactScene project={project} accent={accent} isPortrait={isPortrait} />
-      </Sequence>
-
-      {/* SCENE 4: CTA Outro (455 - 540) */}
-      <Sequence from={455} durationInFrames={85}>
-        <OutroScene project={project} accent={accent} isPortrait={isPortrait} fps={fps} />
+      {/* Final Scene: Stack + Live URL + Hire CTA */}
+      <Sequence from={outroStart} durationInFrames={outroDuration}>
+        <OutroScene project={project} accent={accent} isPortrait={isPortrait} />
       </Sequence>
     </AbsoluteFill>
   );
 };
 
 const IntroScene: React.FC<{
-  project: ShowcaseProject;
+  project: RealProjectConfig;
   accent: (typeof ACCENTS)['lime'];
   isPortrait: boolean;
 }> = ({ project, accent, isPortrait }) => {
@@ -135,15 +148,15 @@ const IntroScene: React.FC<{
   const { fps } = useVideoConfig();
 
   const titleSpring = spring({ frame, fps, config: { damping: 14 } });
-  const problemSpring = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 14 } });
-  const exitOpacity = interpolate(frame, [80, 95], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const cardsSpring = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 14 } });
+  const exit = interpolate(frame, [80, 95], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill
       style={{
-        padding: isPortrait ? '140px 52px' : '110px 72px',
+        padding: isPortrait ? '145px 52px' : '105px 72px',
         justifyContent: 'center',
-        opacity: exitOpacity,
+        opacity: exit,
       }}
     >
       <div
@@ -165,12 +178,11 @@ const IntroScene: React.FC<{
 
       <h1
         style={{
-          margin: '24px 0 0',
-          fontSize: isPortrait ? 72 : 68,
+          margin: '22px 0 0',
+          fontSize: isPortrait ? 72 : 66,
           fontWeight: 800,
           lineHeight: 0.98,
           letterSpacing: '-0.05em',
-          maxWidth: isPortrait ? '100%' : 980,
           transform: `translateY(${interpolate(titleSpring, [0, 1], [34, 0])}px)`,
           opacity: titleSpring,
         }}
@@ -180,11 +192,11 @@ const IntroScene: React.FC<{
 
       <p
         style={{
-          margin: '24px 0 0',
-          fontSize: isPortrait ? 28 : 25,
+          margin: '20px 0 0',
+          fontSize: isPortrait ? 27 : 24,
           lineHeight: 1.4,
           color: '#d4d4d8',
-          maxWidth: 880,
+          maxWidth: 900,
           opacity: titleSpring,
         }}
       >
@@ -193,217 +205,159 @@ const IntroScene: React.FC<{
 
       <div
         style={{
-          marginTop: 38,
+          marginTop: 34,
           display: 'grid',
           gridTemplateColumns: isPortrait ? '1fr' : '1fr 1fr',
           gap: 18,
-          transform: `translateY(${interpolate(problemSpring, [0, 1], [24, 0])}px)`,
-          opacity: problemSpring,
+          transform: `translateY(${interpolate(cardsSpring, [0, 1], [28, 0])}px)`,
+          opacity: cardsSpring,
         }}
       >
-        <div style={{ padding: 22, borderRadius: 18, background: 'rgba(255,255,255,0.035)', border: `1px solid ${COLORS.border}` }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: COLORS.dim, letterSpacing: '0.12em' }}>PROBLEMA</div>
-          <div style={{ fontSize: isPortrait ? 21 : 18, color: '#e4e4e7', marginTop: 8, lineHeight: 1.4 }}>{project.problem}</div>
+        <div style={{ padding: 22, borderRadius: 18, background: 'rgba(255,255,255,0.04)', border: `1px solid ${COLORS.border}` }}>
+          <div style={{ fontSize: 12, fontWeight: 800, color: COLORS.dim, letterSpacing: '0.14em' }}>EL RETO</div>
+          <div style={{ fontSize: isPortrait ? 21 : 18, color: '#e4e4e7', marginTop: 8, lineHeight: 1.42 }}>{project.problem}</div>
         </div>
         <div style={{ padding: 22, borderRadius: 18, background: accent.soft, border: `1px solid ${accent.border}` }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: accent.main, letterSpacing: '0.12em' }}>SOLUCIÓN IMPLEMENTADA</div>
-          <div style={{ fontSize: isPortrait ? 21 : 18, color: '#fff', marginTop: 8, lineHeight: 1.4, fontWeight: 600 }}>{project.solution}</div>
+          <div style={{ fontSize: 12, fontWeight: 800, color: accent.main, letterSpacing: '0.14em' }}>LA SOLUCIÓN REAL</div>
+          <div style={{ fontSize: isPortrait ? 21 : 18, color: '#fff', marginTop: 8, lineHeight: 1.42, fontWeight: 600 }}>{project.solution}</div>
         </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-const MockUiScene: React.FC<{
-  project: ShowcaseProject;
+const RealScreenScene: React.FC<{
+  slide: RealScreenSlide;
+  project: RealProjectConfig;
   accent: (typeof ACCENTS)['lime'];
   isPortrait: boolean;
-}> = ({ project, accent, isPortrait }) => {
+  durationInFrames: number;
+}> = ({ slide, project, accent, isPortrait, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const enter = spring({ frame, fps, config: { damping: 15 } });
-  const exit = interpolate(frame, [242, 260], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const textSpring = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 14 } });
+  const exitOpacity = interpolate(frame, [durationInFrames - 14, durationInFrames], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
     <AbsoluteFill
       style={{
-        padding: isPortrait ? '115px 40px 60px' : '82px 54px 40px',
-        justifyContent: 'center',
-        gap: 20,
-        opacity: exit,
+        padding: isPortrait ? '110px 40px 54px' : '74px 48px 34px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: isPortrait ? 24 : 16,
+        opacity: exitOpacity,
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 10 }}>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 800, color: accent.main, letterSpacing: '0.14em' }}>
-            DEMO INTERACTIVO DE RESULTADOS
-          </div>
-          <div style={{ fontSize: isPortrait ? 34 : 28, fontWeight: 800, letterSpacing: '-0.03em' }}>
-            {project.title}
-          </div>
-        </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {project.tags.slice(0, 4).map((t) => (
-            <span
-              key={t}
-              style={{
-                fontSize: 12,
-                fontWeight: 700,
-                padding: '5px 11px',
-                borderRadius: 99,
-                background: 'rgba(255,255,255,0.06)',
-                border: `1px solid ${COLORS.border}`,
-                color: '#e4e4e7',
-              }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Browser / App Window Frame */}
+      {/* Narrative Headline Presenting the Real Screen as a Solution */}
       <div
         style={{
-          flex: 1,
-          borderRadius: 22,
-          border: `1px solid ${accent.border}`,
-          background: '#0d110e',
-          boxShadow: `0 30px 90px rgba(0,0,0,0.65), 0 0 60px ${accent.soft}`,
-          overflow: 'hidden',
           display: 'flex',
-          flexDirection: 'column',
-          transform: `scale(${interpolate(enter, [0, 1], [0.94, 1])}) translateY(${interpolate(enter, [0, 1], [24, 0])}px)`,
+          flexDirection: isPortrait ? 'column' : 'row',
+          justifyContent: 'space-between',
+          alignItems: isPortrait ? 'flex-start' : 'flex-end',
+          gap: 12,
+          transform: `translateY(${interpolate(textSpring, [0, 1], [18, 0])}px)`,
+          opacity: textSpring,
         }}
       >
-        <div
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 800, color: accent.main, letterSpacing: '0.15em' }}>
+            {slide.stepLabel}
+          </div>
+          <div style={{ fontSize: isPortrait ? 38 : 28, fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1.1, marginTop: 4 }}>
+            {slide.headline}
+          </div>
+        </div>
+        {!isPortrait && (
+          <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
+            {project.tags.slice(0, 3).map((t) => (
+              <span
+                key={t}
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  padding: '6px 12px',
+                  borderRadius: 99,
+                  background: accent.soft,
+                  border: `1px solid ${accent.border}`,
+                  color: accent.main,
+                }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Real App Inside 3D Animated Browser Frame */}
+      <div style={{ flex: 1, minHeight: 0 }}>
+        <Browser3DFrame
+          image={slide.image}
+          url={slide.windowUrl}
+          accent={project.accent}
+          motion={slide.motion}
+          focusX={slide.focusX}
+          focusY={slide.focusY}
+          durationInFrames={durationInFrames}
+          compact={isPortrait}
+        />
+      </div>
+
+      {/* Solution Caption Bar */}
+      <div
+        style={{
+          padding: isPortrait ? '18px 22px' : '12px 18px',
+          borderRadius: 16,
+          background: 'rgba(17, 22, 18, 0.92)',
+          border: `1px solid ${COLORS.border}`,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          transform: `translateY(${interpolate(textSpring, [0, 1], [14, 0])}px)`,
+          opacity: textSpring,
+        }}
+      >
+        <span style={{ fontSize: isPortrait ? 20 : 15, color: '#e4e4e7', lineHeight: 1.35, fontWeight: 500 }}>
+          {slide.caption}
+        </span>
+        <span
           style={{
-            height: 40,
-            background: '#141915',
-            borderBottom: `1px solid ${COLORS.border}`,
-            display: 'flex',
-            alignItems: 'center',
-            padding: '0 16px',
-            gap: 10,
+            flexShrink: 0,
+            fontSize: 11,
+            fontWeight: 800,
+            padding: '5px 11px',
+            borderRadius: 99,
+            background: '#c6ff45',
+            color: '#09100a',
+            letterSpacing: '0.08em',
           }}
         >
-          <div style={{ display: 'flex', gap: 7 }}>
-            <span style={{ width: 10, height: 10, borderRadius: 99, background: '#ef4444' }} />
-            <span style={{ width: 10, height: 10, borderRadius: 99, background: '#f59e0b' }} />
-            <span style={{ width: 10, height: 10, borderRadius: 99, background: '#22c55e' }} />
-          </div>
-          <div
-            style={{
-              marginLeft: 10,
-              fontFamily: FONT_MONO,
-              fontSize: 12,
-              color: COLORS.muted,
-              background: 'rgba(0,0,0,0.35)',
-              padding: '4px 12px',
-              borderRadius: 8,
-            }}
-          >
-            https://{project.windowUrl}
-          </div>
-        </div>
-        <div style={{ flex: 1, padding: isPortrait ? 22 : 24 }}>
-          <MockScreen projectId={project.id} compact={isPortrait} />
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-const ImpactScene: React.FC<{
-  project: ShowcaseProject;
-  accent: (typeof ACCENTS)['lime'];
-  isPortrait: boolean;
-}> = ({ project, accent, isPortrait }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const exit = interpolate(frame, [85, 100], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  return (
-    <AbsoluteFill
-      style={{
-        padding: isPortrait ? '140px 52px' : '110px 72px',
-        justifyContent: 'center',
-        gap: 32,
-        opacity: exit,
-      }}
-    >
-      <div>
-        <div style={{ fontSize: 14, fontWeight: 800, color: accent.main, letterSpacing: '0.14em' }}>
-          ARQUITECTURA Y RESULTADOS
-        </div>
-        <h2 style={{ margin: '10px 0 0', fontSize: isPortrait ? 52 : 48, fontWeight: 800, letterSpacing: '-0.04em' }}>
-          Construido para operar en producción.
-        </h2>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: isPortrait ? '1fr' : 'repeat(3, 1fr)', gap: 18 }}>
-        {project.highlights.map((h, i) => {
-          const s = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 13 } });
-          return (
-            <div
-              key={h.label}
-              style={{
-                background: '#121713',
-                border: `1px solid ${i === 0 ? accent.border : COLORS.border}`,
-                borderRadius: 20,
-                padding: 26,
-                transform: `translateY(${interpolate(s, [0, 1], [24, 0])}px)`,
-                opacity: s,
-              }}
-            >
-              <div style={{ fontSize: 13, color: COLORS.muted, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                {h.label}
-              </div>
-              <div style={{ fontSize: isPortrait ? 40 : 36, fontWeight: 800, color: accent.main, marginTop: 10 }}>
-                {h.value}
-              </div>
-              <div style={{ fontSize: 16, color: '#d4d4d8', marginTop: 8 }}>{h.detail}</div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            style={{
-              padding: '10px 18px',
-              borderRadius: 999,
-              border: `1px solid ${COLORS.border}`,
-              background: 'rgba(255,255,255,0.04)',
-              fontSize: 16,
-              fontWeight: 700,
-              color: '#fff',
-            }}
-          >
-            {tag}
-          </span>
-        ))}
+          PROYECTO REAL
+        </span>
       </div>
     </AbsoluteFill>
   );
 };
 
 const OutroScene: React.FC<{
-  project: ShowcaseProject;
+  project: RealProjectConfig;
   accent: (typeof ACCENTS)['lime'];
   isPortrait: boolean;
-  fps: number;
-}> = ({ project, accent, isPortrait, fps }) => {
+}> = ({ project, accent, isPortrait }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const s = spring({ frame, fps, config: { damping: 14 } });
 
   return (
     <AbsoluteFill
       style={{
-        padding: isPortrait ? '140px 52px' : '110px 72px',
+        padding: isPortrait ? '140px 52px' : '100px 72px',
         justifyContent: 'center',
         alignItems: 'center',
         textAlign: 'center',
@@ -432,26 +386,38 @@ const OutroScene: React.FC<{
         >
           ● ABIERTO A OPORTUNIDADES REMOTAS · PERÚ
         </div>
-        <h2 style={{ margin: 0, fontSize: isPortrait ? 62 : 58, fontWeight: 800, letterSpacing: '-0.05em' }}>
+        <h2 style={{ margin: 0, fontSize: isPortrait ? 62 : 56, fontWeight: 800, letterSpacing: '-0.05em' }}>
           Jeysson Sánchez
         </h2>
-        <p style={{ margin: 0, fontSize: isPortrait ? 26 : 24, color: '#d4d4d8', maxWidth: 760 }}>
-          Frontend Angular & TypeScript · Full-Stack React, Node.js & Python
+        <p style={{ margin: 0, fontSize: isPortrait ? 25 : 22, color: '#d4d4d8', maxWidth: 780 }}>
+          Frontend Angular & TypeScript · Full-Stack React, Node.js, Python & Flutter
         </p>
-        <div
-          style={{
-            marginTop: 14,
-            padding: '14px 26px',
-            borderRadius: 14,
-            border: `1px solid ${accent.border}`,
-            background: accent.soft,
-            fontFamily: FONT_MONO,
-            fontSize: isPortrait ? 20 : 18,
-            color: '#fff',
-            fontWeight: 700,
-          }}
-        >
-          {project.repoShort}
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginTop: 4 }}>
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              style={{
+                padding: '8px 16px',
+                borderRadius: 99,
+                border: `1px solid ${COLORS.border}`,
+                background: 'rgba(255,255,255,0.05)',
+                fontSize: 14,
+                fontWeight: 700,
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginTop: 10, fontFamily: FONT_MONO, fontSize: isPortrait ? 18 : 16 }}>
+          <span style={{ padding: '12px 22px', borderRadius: 12, background: accent.soft, border: `1px solid ${accent.border}`, color: '#fff', fontWeight: 700 }}>
+            {project.liveUrl}
+          </span>
+          <span style={{ padding: '12px 22px', borderRadius: 12, background: 'rgba(198,255,69,0.14)', border: '1px solid rgba(198,255,69,0.4)', color: '#c6ff45', fontWeight: 700 }}>
+            jeysson-portfolio.vercel.app
+          </span>
         </div>
       </div>
     </AbsoluteFill>

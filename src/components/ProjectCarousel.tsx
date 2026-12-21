@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Film, Layers3, Play, SlidersHorizontal, Smartphone } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Film, Layers3, Play, Smartphone } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Project } from '../data/projects';
-import { InteractiveMockPreview } from './InteractiveMockPreview';
 
 interface ProjectCarouselProps {
   project: Project;
@@ -11,7 +10,7 @@ interface ProjectCarouselProps {
 
 type Slide = {
   id: string;
-  type: 'video' | 'mock' | 'capture' | 'technical';
+  type: 'video' | 'capture' | 'technical';
   title: string;
   description: string;
   src?: string;
@@ -35,22 +34,24 @@ const buildSlides = (project: Project): Slide[] => {
       id: 'video',
       type: 'video',
       title: 'Video animado (MP4)',
-      description: 'Presentación en movimiento con datos demo',
+      description: 'Presentación 3D del proyecto real funcionando',
       src: project.videoUrl,
       poster: project.posterUrl,
     });
   }
 
-  if (project.mockDemoId) {
-    slides.push({
-      id: 'mock',
-      type: 'mock',
-      title: 'Demo interactivo (Mock)',
-      description: 'Interfaz funcional con datos simulados',
+  if (project.realCaptures && project.realCaptures.length > 0) {
+    project.realCaptures.forEach((cap, idx) => {
+      slides.push({
+        id: `real-capture-${idx}`,
+        type: 'capture',
+        title: cap.title,
+        description: 'Captura real en producción',
+        src: cap.src,
+        alt: cap.alt,
+      });
     });
-  }
-
-  if (project.image) {
+  } else if (project.image) {
     slides.push({
       id: 'capture',
       type: 'capture',
@@ -86,7 +87,7 @@ export const ProjectCarousel = ({ project, compact = false }: ProjectCarouselPro
 
   return (
     <div className="flex flex-col overflow-hidden bg-[#171b18]">
-      <div className={`relative overflow-hidden ${compact ? 'aspect-[16/10]' : 'min-h-[340px] md:min-h-full flex-1'}`}>
+      <div className={`relative overflow-hidden ${compact ? 'aspect-[16/10]' : 'min-h-[340px] flex-1 md:min-h-full'}`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide.id}
@@ -116,7 +117,7 @@ export const ProjectCarousel = ({ project, compact = false }: ProjectCarouselPro
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                   <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-[#c6ff45]/45 bg-[#090c09]/85 px-3 py-1.5 text-[11px] font-bold text-[#c6ff45] backdrop-blur">
-                    <Play size={12} className="fill-current" /> Video animado disponible
+                    <Play size={12} className="fill-current" /> Video real disponible
                   </div>
                 </div>
               ) : (
@@ -131,12 +132,12 @@ export const ProjectCarousel = ({ project, compact = false }: ProjectCarouselPro
                   />
                 </div>
               )
-            ) : activeSlide.type === 'mock' && project.mockDemoId ? (
-              <div className="h-full w-full overflow-y-auto">
-                <InteractiveMockPreview demoId={project.mockDemoId} compact={compact} />
-              </div>
             ) : activeSlide.type === 'capture' && activeSlide.src ? (
-              <img src={activeSlide.src} alt={activeSlide.alt} className="h-full w-full object-cover object-top" />
+              <img
+                src={activeSlide.src}
+                alt={activeSlide.alt}
+                className={`h-full w-full bg-[#0c100d] ${project.category === 'Mobile' && !compact ? 'object-contain' : 'object-cover object-top'}`}
+              />
             ) : (
               <div
                 className={`flex h-full flex-col justify-between bg-gradient-to-br ${accents[project.accent]} to-[#121613] p-5 sm:p-7`}
@@ -169,7 +170,6 @@ export const ProjectCarousel = ({ project, compact = false }: ProjectCarouselPro
       <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#101311] px-3 py-2.5">
         <p className="flex min-w-0 items-center gap-1.5 truncate text-[.68rem] font-medium uppercase tracking-[.1em] text-zinc-400">
           {activeSlide.type === 'video' && <Film size={12} className="shrink-0 text-[#c6ff45]" />}
-          {activeSlide.type === 'mock' && <SlidersHorizontal size={12} className="shrink-0 text-[#c6ff45]" />}
           <span className="text-[#c6ff45]">
             {activeIndex + 1}/{slides.length}
           </span>

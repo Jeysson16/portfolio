@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { Download, Film, Github, Play, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { InteractiveMockPreview } from './InteractiveMockPreview';
-import type { MockDemoId } from '../data/projects';
+import { ChevronLeft, ChevronRight, Download, ExternalLink, Film, Github, Image, Play, Sparkles } from 'lucide-react';
+
+interface ShowcaseScreen {
+  src: string;
+  caption: string;
+}
 
 interface ShowcaseItem {
   id: string;
@@ -13,95 +16,131 @@ interface ShowcaseItem {
   videoUrl: string;
   posterUrl: string;
   repoUrl: string;
-  mockDemoId?: MockDemoId;
+  liveUrl?: string;
+  screens: ShowcaseScreen[];
 }
 
 const showcaseItems: ShowcaseItem[] = [
   {
     id: 'showreel',
-    label: 'Showreel 2026',
-    title: 'Showreel · Frontend Angular & Full-Stack',
-    subtitle: 'Resumen animado de 30 s con mis 5 soluciones principales en movimiento y resultados simulados.',
+    label: 'Showreel Real 2026',
+    title: 'Showreel · Proyectos Reales en Producción',
+    subtitle: 'Recorrido animado en 3D (30 s) por mis soluciones reales funcionando: DECHY 2D, EduSync + IA, Catálogos, ViveGood y Suite Flutter.',
     duration: '0:30',
-    stack: ['Angular', 'TypeScript', 'React', 'Node.js', 'FastAPI'],
+    stack: ['Angular', 'TypeScript', 'React', 'Astro', 'Flutter', 'Gemini AI'],
     videoUrl: '/videos/showreel.mp4',
     posterUrl: '/videos/showreel-poster.png',
     repoUrl: 'https://github.com/Jeysson16',
-    mockDemoId: 'enterprise-chat',
-  },
-  {
-    id: 'enterprise-chat',
-    label: 'Enterprise Chat',
-    title: 'Enterprise Real-time Chat (Angular + SignalR)',
-    subtitle: 'Mensajería corporativa en tiempo real con canales por departamento, JWT y baja latencia.',
-    duration: '0:18',
-    stack: ['Angular', 'TypeScript', '.NET', 'SignalR'],
-    videoUrl: '/videos/enterprise-chat.mp4',
-    posterUrl: '/videos/enterprise-chat-poster.png',
-    repoUrl: 'https://github.com/Jeysson16/chat-frontend',
-    mockDemoId: 'enterprise-chat',
+    screens: [
+      { src: '/images/showcases/dechy-2-plano2d.png', caption: 'DECHY · Plano 2D generado en vivo en la calculadora de cielo raso' },
+      { src: '/images/showcases/edusync-4-faculty.png', caption: 'EduSync · Portal Docente con analítica de notas y asistencia' },
+      { src: '/images/showcases/dechy-cat-2-productos.png', caption: 'Catálogo DECHY · 218 productos conectados a stock real' },
+      { src: '/images/showcases/vivegood-1-hero.png', caption: 'ViveGood · Ecosistema de hábitos saludables impulsado por IA' },
+    ],
   },
   {
     id: 'dechy',
-    label: 'DECHY Inventario',
-    title: 'DECHY · Operaciones e Inventario',
-    subtitle: 'Dashboard operativo con KPIs, alertas de stock bajo y reposición inmediata sobre datos demo.',
-    duration: '0:18',
-    stack: ['React', 'TypeScript', 'Node.js'],
+    label: 'DECHY Calculadora 2D',
+    title: 'DECHY · Inventario y Calculadora Cielo Raso 2D',
+    subtitle: 'Metrado instantáneo (m², baldosas, estructura T-Grid), plano arquitectónico 2D generado en vivo y exportación PDF/Excel.',
+    duration: '0:20',
+    stack: ['React', 'TypeScript', 'Firebase', 'PDF / Excel'],
     videoUrl: '/videos/dechy.mp4',
     posterUrl: '/videos/dechy-poster.png',
     repoUrl: 'https://github.com/Jeysson16/dechy-inventario',
-    mockDemoId: 'dechy',
-  },
-  {
-    id: 'etral',
-    label: 'ETRAL Backoffice',
-    title: 'ETRAL · Backoffice Industrial',
-    subtitle: 'Telemetría de líneas, indicador OEE y control de permisos por rol (RBAC) para planta.',
-    duration: '0:18',
-    stack: ['React', 'TypeScript', 'RBAC'],
-    videoUrl: '/videos/etral.mp4',
-    posterUrl: '/videos/etral-poster.png',
-    repoUrl: 'https://github.com/Jeysson16/etral-backoffice',
-    mockDemoId: 'etral',
-  },
-  {
-    id: 'nutrivision',
-    label: 'AI NutriVision',
-    title: 'AI NutriVision · FastAPI + Gemini Vision',
-    subtitle: 'Microservicio Docker que detecta alimentos desde una foto y devuelve macros y calorías en JSON.',
-    duration: '0:18',
-    stack: ['Python', 'FastAPI', 'Gemini Vision', 'Docker'],
-    videoUrl: '/videos/nutrivision.mp4',
-    posterUrl: '/videos/nutrivision-poster.png',
-    repoUrl: 'https://github.com/Jeysson16/backend-comidas',
-    mockDemoId: 'nutrivision',
+    liveUrl: 'https://dechy-inventario.vercel.app/tienda/calculadora',
+    screens: [
+      { src: '/images/showcases/dechy-1-calc-result.png', caption: 'Cálculo real de 4.80m × 3.60m: 17.28 m², 53 baldosas y S/ 558 estimados' },
+      { src: '/images/showcases/dechy-2-plano2d.png', caption: 'Plano 2D automático con modulación 6×8, cortes y puntos de suspensión' },
+      { src: '/images/showcases/dechy-3-materiales.png', caption: 'Tabla detallada de materiales en cajas/unidades lista para exportar a PDF/Excel' },
+    ],
   },
   {
     id: 'edusync',
-    label: 'EduSync + IA',
-    title: 'EduSync · Aula Conectada',
-    subtitle: 'Seguimiento de asistencia, entregas y asistente de estudio Gemini AI en una misma vista.',
-    duration: '0:18',
-    stack: ['React', 'Gemini AI', 'UX'],
+    label: 'EduSync + Gemini AI',
+    title: 'EduSync · Smart Classroom & Tutor IA',
+    subtitle: 'Portal dual real para estudiantes y docentes con asistencia, horarios, gráficos de notas y Gemini AI Study Assistant.',
+    duration: '0:20',
+    stack: ['React', 'TypeScript', 'Gemini AI', 'Analytics'],
     videoUrl: '/videos/edusync.mp4',
     posterUrl: '/videos/edusync-poster.png',
     repoUrl: 'https://github.com/Jeysson16/edusync',
-    mockDemoId: 'edusync',
+    liveUrl: 'https://edusync-ashen.vercel.app',
+    screens: [
+      { src: '/images/showcases/edusync-2-student.png', caption: 'Student Portal real: asistencia (84%), tareas pendientes y horario diario' },
+      { src: '/images/showcases/edusync-3-ai.png', caption: 'AI Study Assistant integrado con Gemini AI y prompts académicos' },
+      { src: '/images/showcases/edusync-4-faculty.png', caption: 'Faculty Portal real: 120 estudiantes, promedio de notas y tendencia semanal' },
+    ],
+  },
+  {
+    id: 'catalogo-jieda',
+    label: 'Catálogos Jieda / DECHY',
+    title: 'Catálogos Comerciales Jieda & DECHY',
+    subtitle: 'E-commerce de acabados arquitectónicos en Astro + React con 218 productos, filtros de stock y cotización por WhatsApp.',
+    duration: '0:20',
+    stack: ['Astro', 'React', 'Firebase', 'E-commerce'],
+    videoUrl: '/videos/catalogo-jieda.mp4',
+    posterUrl: '/videos/catalogo-jieda-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/catalogo-astro',
+    liveUrl: 'https://catalogo-dechy.vercel.app',
+    screens: [
+      { src: '/images/showcases/jieda-1-hero.png', caption: 'Portada comercial JIEDA · Materiales que inspiran diseño' },
+      { src: '/images/showcases/dechy-cat-1-hero.png', caption: 'Escaparate DECHY con líneas de producto y buscador instantáneo' },
+      { src: '/images/showcases/dechy-cat-2-productos.png', caption: 'Grilla real de 218 productos con categorías, stock y precios en soles' },
+    ],
+  },
+  {
+    id: 'vivegood',
+    label: 'ViveGood + IA',
+    title: 'ViveGood · Hábitos Saludables con IA',
+    subtitle: 'Plataforma web y app móvil Flutter offline-first con Clean Architecture, BLoC, calendario dinámico y Google AI.',
+    duration: '0:20',
+    stack: ['Flutter', 'BLoC', 'Supabase', 'Google AI'],
+    videoUrl: '/videos/vivegood.mp4',
+    posterUrl: '/videos/vivegood-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/vive-good-app',
+    liveUrl: 'https://vivegood-app.vercel.app',
+    screens: [
+      { src: '/images/showcases/vivegood-1-hero.png', caption: 'Sitio oficial de ViveGood con vista interactiva móvil y descarga APK' },
+      { src: '/images/showcases/vivegood-2-features.png', caption: 'Asistente IA Inteligente, Calendario Dinámico y Estadísticas Avanzadas' },
+    ],
+  },
+  {
+    id: 'mobile-suite',
+    label: 'Suite Mobile Flutter',
+    title: "Apps Flutter Reales · D' Gilberth, JeyTracker & TrackerFit",
+    subtitle: 'Presentación en 3D de 3 aplicaciones móviles reales: pedidos de restaurante, productividad offline-first y rutinas híbridas.',
+    duration: '0:20',
+    stack: ['Flutter', 'Dart', 'Firebase', 'BLoC', 'SQLite'],
+    videoUrl: '/videos/mobile-suite.mp4',
+    posterUrl: '/videos/mobile-suite-poster.png',
+    repoUrl: 'https://github.com/Jeysson16',
+    screens: [
+      { src: '/images/projects/restoflow.webp', caption: "RestoFlow · D' Gilberth — Carta digital y pedidos rápidos para restaurante" },
+      { src: '/images/projects/jeytracker.webp', caption: 'JeyTracker — Enfoque diario, tareas completadas y ritmo semanal offline-first' },
+      { src: '/images/projects/trackerfit.webp', caption: 'TrackerFit — Plan híbrido de entrenamiento, biblioteca e historial' },
+    ],
   },
 ];
 
 export const VideoShowcaseGallery = () => {
   const [selectedId, setSelectedId] = useState(showcaseItems[0].id);
-  const [mode, setMode] = useState<'video' | 'mock'>('video');
+  const [mode, setMode] = useState<'video' | 'screens'>('video');
+  const [screenIdx, setScreenIdx] = useState(0);
 
   const active = showcaseItems.find((item) => item.id === selectedId) ?? showcaseItems[0];
+  const currentScreen = active.screens[screenIdx % active.screens.length] ?? active.screens[0];
+
+  const handleSelectProject = (id: string) => {
+    setSelectedId(id);
+    setScreenIdx(0);
+  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
       <div className="overflow-hidden rounded-[1.8rem] border border-white/15 bg-[#101411] shadow-2xl shadow-black/40">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#141915] px-5 py-3.5">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setMode('video')}
@@ -111,24 +150,22 @@ export const VideoShowcaseGallery = () => {
                   : 'border border-white/10 text-zinc-300 hover:border-white/30 hover:text-white'
               }`}
             >
-              <Film size={14} /> Video animado (MP4)
+              <Film size={14} /> Video animado 3D (MP4)
             </button>
-            {active.mockDemoId && (
-              <button
-                type="button"
-                onClick={() => setMode('mock')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                  mode === 'mock'
-                    ? 'bg-[#c6ff45] text-[#09100a]'
-                    : 'border border-white/10 text-zinc-300 hover:border-white/30 hover:text-white'
-                }`}
-              >
-                <SlidersHorizontal size={14} /> Probar demo interactivo
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setMode('screens')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                mode === 'screens'
+                  ? 'bg-[#c6ff45] text-[#09100a]'
+                  : 'border border-white/10 text-zinc-300 hover:border-white/30 hover:text-white'
+              }`}
+            >
+              <Image size={14} /> Pantallas reales ({active.screens.length})
+            </button>
           </div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
-            Duración {active.duration} · Listo para LinkedIn
+            {active.duration} · Apps reales en producción
           </span>
         </div>
 
@@ -144,11 +181,41 @@ export const VideoShowcaseGallery = () => {
               className="h-full w-full object-cover"
             />
           ) : (
-            active.mockDemoId && (
-              <div className="h-full w-full overflow-y-auto">
-                <InteractiveMockPreview demoId={active.mockDemoId} />
+            <div className="relative flex h-full w-full flex-col bg-[#090c09]">
+              <div className="relative flex-1 overflow-hidden">
+                <img
+                  src={currentScreen.src}
+                  alt={currentScreen.caption}
+                  className="h-full w-full object-contain bg-[#090c09]"
+                />
+                {active.screens.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setScreenIdx((i) => (i - 1 + active.screens.length) % active.screens.length)}
+                      aria-label="Pantalla anterior"
+                      className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur transition hover:bg-[#c6ff45] hover:text-black"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setScreenIdx((i) => (i + 1) % active.screens.length)}
+                      aria-label="Pantalla siguiente"
+                      className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur transition hover:bg-[#c6ff45] hover:text-black"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </>
+                )}
               </div>
-            )
+              <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#101411] px-4 py-2.5 text-xs text-zinc-300">
+                <span className="truncate">{currentScreen.caption}</span>
+                <span className="shrink-0 font-mono text-[#c6ff45]">
+                  {(screenIdx % active.screens.length) + 1}/{active.screens.length}
+                </span>
+              </div>
+            </div>
           )}
         </div>
 
@@ -169,12 +236,22 @@ export const VideoShowcaseGallery = () => {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2.5">
+            {active.liveUrl && (
+              <a
+                href={active.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#c6ff45] px-4 py-2.5 text-xs font-bold text-[#09100a] transition hover:bg-white"
+              >
+                <ExternalLink size={14} /> Probar app real
+              </a>
+            )}
             <a
               href={active.videoUrl}
               download={`${active.id}-jeysson.mp4`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#c6ff45] px-4 py-2.5 text-xs font-bold text-[#09100a] transition hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#c6ff45]/40 bg-[#c6ff45]/10 px-4 py-2.5 text-xs font-bold text-[#c6ff45] transition hover:bg-[#c6ff45] hover:text-[#09100a]"
             >
-              <Download size={14} /> Descargar MP4
+              <Download size={14} /> MP4
             </a>
             <a
               href={active.repoUrl}
@@ -191,7 +268,7 @@ export const VideoShowcaseGallery = () => {
       <div className="flex flex-col gap-2.5">
         <div className="mb-1 flex items-center justify-between px-1">
           <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#c6ff45]">
-            <Sparkles size={13} /> Playlist de soluciones
+            <Sparkles size={13} /> Videos de proyectos reales
           </p>
           <span className="text-xs text-zinc-500">{showcaseItems.length} videos</span>
         </div>
@@ -201,7 +278,7 @@ export const VideoShowcaseGallery = () => {
             <button
               key={item.id}
               type="button"
-              onClick={() => setSelectedId(item.id)}
+              onClick={() => handleSelectProject(item.id)}
               className={`group flex items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
                 isSelected
                   ? 'border-[#c6ff45] bg-[#c6ff45]/10'

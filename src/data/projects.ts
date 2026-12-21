@@ -156,8 +156,14 @@ export const projects: Project[] = [
     shortDescription: 'Mensajería corporativa modular en Angular y .NET con SignalR, traducción y editor multimedia.',
     fullDescription: 'Frontend Angular con Clean Architecture (domain/application/infrastructure/presentation) y backend .NET con SignalR, autenticación JWT híbrida, roles, editor multimedia y traducción integrada.',
     outcome: 'Mantiene comunicación corporativa segura, trazable y de baja latencia por empresa y departamento.',
-    image: '/images/projects/enterprise-chat.webp',
-    imageAlt: 'Acceso real al Sistema SICOM Modular en Angular',
+    image: '/images/showcases/sicom-2-chat-real.png',
+    imageAlt: 'Interfaz real de conversaciones en SICOM Angular',
+    realCaptures: [
+      { src: '/images/showcases/sicom-2-chat-real.png', title: 'Chat corporativo en vivo (Angular 19)', alt: 'Vista real del chat de SICOM Modular' },
+      { src: '/images/projects/enterprise-chat.webp', title: 'Acceso corporativo SICOM Modular', alt: 'Pantalla de login del Sistema SICOM Modular' },
+    ],
+    videoUrl: '/videos/sicom.mp4',
+    posterUrl: '/videos/sicom-poster.png',
     metrics: [
       { label: 'Frontend', value: 'Angular + RxJS' },
       { label: 'Tiempo real', value: '.NET + SignalR' },

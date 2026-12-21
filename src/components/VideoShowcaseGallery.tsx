@@ -73,6 +73,22 @@ const showcaseItems: ShowcaseItem[] = [
     ],
   },
   {
+    id: 'sicom',
+    label: 'SICOM · Angular Chat',
+    title: 'SICOM · Mensajería Corporativa Angular + SignalR',
+    subtitle: 'Grabación real de la app Angular 19 navegando canales corporativos, permisos JWT y traducción integrada.',
+    duration: '0:20',
+    stack: ['Angular', 'TypeScript', '.NET', 'SignalR', 'JWT'],
+    videoUrl: '/videos/sicom.mp4',
+    posterUrl: '/videos/sicom-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/chat-frontend',
+    liveUrl: 'https://chat-frontend-rose-theta.vercel.app',
+    screens: [
+      { src: '/images/showcases/sicom-2-chat-real.png', caption: 'Chat corporativo real en Angular 19 con canales por equipo' },
+      { src: '/images/projects/enterprise-chat.webp', caption: 'Acceso corporativo SICOM Modular con autenticación segura' },
+    ],
+  },
+  {
     id: 'catalogo-jieda',
     label: 'Catálogos Jieda / DECHY',
     title: 'Catálogos Comerciales Jieda & DECHY',

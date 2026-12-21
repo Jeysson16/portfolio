@@ -7,7 +7,6 @@ const publicVideosDir = resolve(rootDir, 'public', 'videos');
 const outLinkedinDir = resolve(rootDir, 'output', 'videos', 'linkedin-4x5');
 const outLandscapeDir = resolve(rootDir, 'output', 'videos', 'horizontal-16x9');
 
-// Clean old mock videos so only authentic project videos remain
 rmSync(publicVideosDir, { recursive: true, force: true });
 rmSync(outLinkedinDir, { recursive: true, force: true });
 rmSync(outLandscapeDir, { recursive: true, force: true });
@@ -17,11 +16,12 @@ mkdirSync(outLinkedinDir, { recursive: true });
 mkdirSync(outLandscapeDir, { recursive: true });
 
 const items = [
-  { id: 'showreel', stillFrame: 165 },
-  { id: 'dechy', stillFrame: 270 },
-  { id: 'edusync', stillFrame: 410 },
-  { id: 'catalogo-jieda', stillFrame: 400 },
-  { id: 'vivegood', stillFrame: 155 },
+  { id: 'showreel', stillFrame: 150 },
+  { id: 'dechy', stillFrame: 460 },
+  { id: 'edusync', stillFrame: 460 },
+  { id: 'sicom', stillFrame: 460 },
+  { id: 'catalogo-jieda', stillFrame: 460 },
+  { id: 'vivegood', stillFrame: 460 },
   { id: 'mobile-suite', stillFrame: 500 },
 ];
 
@@ -70,4 +70,4 @@ for (const item of items) {
   ]);
 }
 
-console.log('\nTodos los videos REALES (16:9 y 4:5) y posters se renderizaron correctamente.');
+console.log('\nTodos los videos comerciales (con grabación real e identidad propia) se renderizaron correctamente.');

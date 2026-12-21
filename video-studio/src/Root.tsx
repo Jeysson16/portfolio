@@ -1,16 +1,15 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { ProjectShowcase } from './compositions/ProjectShowcase';
+import { ProductCommercial } from './compositions/ProductCommercial';
 import { MobileSuiteShowcase } from './compositions/MobileSuiteShowcase';
 import { Showreel } from './compositions/Showreel';
-import { REAL_PROJECTS, type RealProjectConfig } from './data';
+import { PRODUCT_COMMERCIALS, type ProductCommercialConfig } from './productThemes';
 
-const WEB_PROJECT_IDS = Object.keys(REAL_PROJECTS) as RealProjectConfig['id'][];
+const PRODUCT_IDS = Object.keys(PRODUCT_COMMERCIALS) as ProductCommercialConfig['id'][];
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* Showreel General 2026 (30s) */}
       <Composition
         id="showreel-landscape"
         component={Showreel}
@@ -28,12 +27,11 @@ export const RemotionRoot: React.FC = () => {
         height={1350}
       />
 
-      {/* Real Web Projects (20s each = 600 frames) */}
-      {WEB_PROJECT_IDS.map((projectId) => (
+      {PRODUCT_IDS.map((projectId) => (
         <React.Fragment key={projectId}>
           <Composition
             id={`${projectId}-landscape`}
-            component={ProjectShowcase}
+            component={ProductCommercial}
             durationInFrames={600}
             fps={30}
             width={1280}
@@ -42,7 +40,7 @@ export const RemotionRoot: React.FC = () => {
           />
           <Composition
             id={`${projectId}-linkedin`}
-            component={ProjectShowcase}
+            component={ProductCommercial}
             durationInFrames={600}
             fps={30}
             width={1080}
@@ -52,7 +50,6 @@ export const RemotionRoot: React.FC = () => {
         </React.Fragment>
       ))}
 
-      {/* Real Flutter Mobile Suite (20s = 600 frames) */}
       <Composition
         id="mobile-suite-landscape"
         component={MobileSuiteShowcase}

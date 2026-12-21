@@ -1,1 +1,8 @@
 /node_modules
+/dist
+/.astro
+/tmp
+/_capture_sources
+/portfolio-site.tar.gz
+/output/videos
+video-studio/node_modules

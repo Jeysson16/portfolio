@@ -14,7 +14,7 @@ mkdirSync(outLandscapeDir, { recursive: true });
 // Full HD 1080p (--scale=1.5 on 1280x720 -> 1920x1080) + lossless PNG frames + CRF 15 High Quality H.264
 const allItems = [
   { id: 'dechy', stillFrame: 760 },
-  { id: 'etral', stillFrame: 390 },
+  { id: 'metalflow', stillFrame: 390 },
   { id: 'trackerfit-nutricion', stillFrame: 640 },
   { id: 'fitness-apis', stillFrame: 225 },
   { id: 'gm-estilos', stillFrame: 240 },

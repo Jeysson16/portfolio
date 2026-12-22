@@ -29,7 +29,7 @@ export interface ProductCommercialConfig {
     | 'sicom'
     | 'catalogo-jieda'
     | 'vivegood'
-    | 'etral'
+    | 'metalflow'
     | 'habitdial'
     | 'gm-estilos'
     | 'fitness-apis'
@@ -258,23 +258,23 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
       { fromFrame: 325, toFrame: 475, step: 'Ecosistema', label: 'Descarga directa de app Android y canal de contacto' },
     ],
   },
-  etral: {
-    id: 'etral',
+  metalflow: {
+    id: 'metalflow',
     durationInFrames: 900, // 30s full industrial digital twin walkthrough
     clipFrames: 638,
     dualStartFrom: 340,
-    brand: 'ETRAL · DIGITAL TWIN',
+    brand: 'MetalFlow · Digital Twin',
     tagline: 'Gemelo digital industrial y planificación MRP.',
     introSub: 'Control de planta, órdenes CECO, abastecimiento MRP, compras e indicadores en tiempo real.',
-    sideEyebrow: 'INDUSTRIA 4.0 · PARQUE SALAVERRY',
+    sideEyebrow: 'INDUSTRIA 4.0 · MANUFACTURA & MRP',
     sideHeadline: 'Control de planta,\nMRP y simulación.',
-    sideBody: 'React, Supabase y motor de simulación para carrocerías y manufactura.',
+    sideBody: 'React, Supabase y motor de simulación para manufactura y logística de planta.',
     depthHeadline: 'De la orden CECO al abastecimiento óptimo.',
     depthSub: 'Stock de seguridad, compras sugeridas, productividad y escenarios.',
-    videoFile: 'recordings/etral-live.mp4',
-    secondaryImage: 'captures/etral-3-mrp.png',
-    liveUrl: 'etral-backoffice.vercel.app',
-    repoShort: 'github.com/Jeysson16/etral-backoffice',
+    videoFile: 'recordings/metalflow-live.mp4',
+    secondaryImage: 'captures/metalflow-3-mrp.png',
+    liveUrl: 'jeysson-portfolio.vercel.app/#demos',
+    repoShort: 'github.com/Jeysson16',
     stack: ['React', 'Supabase', 'MRP', 'Digital Twin', 'ExcelJS'],
     palette: {
       bgFrom: '#f8fafc',
@@ -340,22 +340,22 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
   },
   'gm-estilos': {
     id: 'gm-estilos',
-    durationInFrames: 600, // 20s GM Estilos Laravel + Filament walkthrough
-    clipFrames: 320,
-    dualStartFrom: 120,
-    brand: 'GM Estilos · GManager',
-    tagline: 'Gestión integral para servicios de calzado.',
-    introSub: 'Portal comercial, panel administrativo Filament 3, órdenes PE, materiales y exportación Excel.',
-    sideEyebrow: 'LARAVEL 10 · FILAMENT 3 · LIVEWIRE',
-    sideHeadline: 'Servicios, pedidos\ny control de insumos.',
-    sideBody: 'Creado para talleres y marcas de calzado: seriado, corte láser, hormas y facturación.',
-    depthHeadline: 'Operación y facturación en un solo panel.',
-    depthSub: 'Wizard de pedidos, clientes, API de materiales y gráficos de producción.',
+    durationInFrames: 840, // 28s GM Estilos Laravel Blog/CMS + FilamentPHP 3 walkthrough
+    clipFrames: 578,
+    dualStartFrom: 290,
+    brand: 'GM Estilos · FilamentPHP CMS',
+    tagline: 'Catálogo tipo blog en Laravel 10 + panel FilamentPHP 3.',
+    introSub: 'Portal renovado con navegación moderna, publicación CMS tipo blog (RichEditor + slugs) y gestión de pedidos PE en FilamentPHP.',
+    sideEyebrow: 'LARAVEL 10 · FILAMENTPHP 3 · BLOG CMS',
+    sideHeadline: 'Catálogo tipo blog\ny panel FilamentPHP.',
+    sideBody: 'Sube productos, categorías y servicios desde FilamentPHP con RichEditor, slugs SEO y control de pedidos PE.',
+    depthHeadline: 'De publicar en FilamentPHP al catálogo en vivo.',
+    depthSub: 'Widgets en tiempo real, editor CMS, Wizard de pedidos PE y exportación Excel.',
     videoFile: 'recordings/gm-estilos-live.mp4',
-    secondaryImage: 'captures/gm-estilos-2-panel.png',
+    secondaryImage: 'captures/gm-estilos-4-filament-cms.png',
     liveUrl: 'github.com/Jeysson16/GManager',
     repoShort: 'github.com/Jeysson16/GManager',
-    stack: ['PHP', 'Laravel 10', 'Filament 3', 'Livewire', 'MySQL'],
+    stack: ['PHP', 'Laravel 10', 'FilamentPHP 3', 'Livewire', 'MySQL'],
     palette: {
       bgFrom: '#fffbfb',
       bgTo: '#fee2e2',
@@ -373,8 +373,10 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
       isLight: true,
     },
     cues: [
-      { fromFrame: 175, toFrame: 300, step: 'Filament 3', label: 'Dashboard de pedidos, facturación y consumo de materiales' },
-      { fromFrame: 300, toFrame: 415, step: 'OrderResource', label: 'Órdenes PE con estados en vivo y exportación Excel (.xlsx)' },
+      { fromFrame: 175, toFrame: 315, step: 'Blog & Navegación', label: 'Portal renovado, navegación moderna y categorías tipo blog (/categories/{slug})' },
+      { fromFrame: 315, toFrame: 445, step: 'Catálogo Laravel', label: 'Directorio filtrable /servicios publicado al instante desde el CMS' },
+      { fromFrame: 445, toFrame: 605, step: 'FilamentPHP CMS', label: 'Panel /mantenimiento con widgets, RichEditor, slugs SEO y toggle is_public' },
+      { fromFrame: 605, toFrame: 735, step: 'OrderResource', label: 'Wizard de pedidos PE-xxxxxx, Repeater reactivo y exportación Excel (.xlsx)' },
     ],
   },
   'fitness-apis': {

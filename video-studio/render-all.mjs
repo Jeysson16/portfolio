@@ -11,15 +11,17 @@ mkdirSync(publicVideosDir, { recursive: true });
 mkdirSync(outLinkedinDir, { recursive: true });
 mkdirSync(outLandscapeDir, { recursive: true });
 
-// Re-render all full-product walkthrough videos (keep mobile-suite since it already shows all 3 apps cleanly)
-const items = [
-  { id: 'dechy', stillFrame: 1060 },
+// Re-render full-product walkthrough videos (optionally filtered by CLI args, e.g. `node render-all.mjs dechy catalogo-jieda showreel`)
+const allItems = [
+  { id: 'dechy', stillFrame: 885 },
   { id: 'edusync', stillFrame: 1150 },
-  { id: 'catalogo-jieda', stillFrame: 1060 },
+  { id: 'catalogo-jieda', stillFrame: 915 },
   { id: 'sicom', stillFrame: 615 },
   { id: 'vivegood', stillFrame: 525 },
   { id: 'showreel', stillFrame: 150 },
 ];
+const cliFilter = process.argv.slice(2);
+const items = cliFilter.length > 0 ? allItems.filter((it) => cliFilter.includes(it.id)) : allItems;
 
 const remotionBin = resolve('node_modules', '.bin', process.platform === 'win32' ? 'remotion.cmd' : 'remotion');
 

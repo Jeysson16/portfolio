@@ -47,9 +47,9 @@ export interface ProductCommercialConfig {
 export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductCommercialConfig> = {
   dechy: {
     id: 'dechy',
-    durationInFrames: 1200, // 40s full ERP walkthrough
-    clipFrames: 980,
-    dualStartFrom: 680,
+    durationInFrames: 1020, // 34s clean zero-spinner full ERP walkthrough
+    clipFrames: 770,
+    dualStartFrom: 560,
     brand: 'DECHY',
     tagline: 'ERP completo: inventario, SUNAT, envíos y cálculo 2D.',
     introSub: 'De la operación administrativa y contenedores China-Trujillo a planos arquitectónicos 2D.',
@@ -80,11 +80,11 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
       isLight: true,
     },
     cues: [
-      { fromFrame: 185, toFrame: 310, step: 'Empresas', label: 'Gestión multi-sucursal (Trujillo, Lima y Chimbote)' },
-      { fromFrame: 310, toFrame: 470, step: 'Inventario', label: 'Control de SKUs, cajas, precios mayoristas y alertas de stock' },
-      { fromFrame: 470, toFrame: 620, step: 'POS + SUNAT', label: 'Módulo de ventas y emisión electrónica de comprobantes SUNAT' },
-      { fromFrame: 620, toFrame: 780, step: 'Importaciones', label: 'Seguimiento de contenedores China → Trujillo con mapa y documentos' },
-      { fromFrame: 780, toFrame: 1015, step: 'Calculadora 2D', label: 'Metrado de cielo raso, Plano 2D en vivo y exportación PDF/Excel' },
+      { fromFrame: 180, toFrame: 280, step: 'Empresas', label: 'Gestión multi-sucursal (Trujillo, Lima y Chimbote)' },
+      { fromFrame: 280, toFrame: 410, step: 'Inventario', label: 'Control de SKUs, cajas, fotos y precios mayoristas' },
+      { fromFrame: 410, toFrame: 565, step: 'Ventas + SUNAT', label: 'Reporte POS y emisión electrónica SUNAT Producción' },
+      { fromFrame: 565, toFrame: 700, step: 'Importaciones', label: 'Seguimiento de contenedores China → Trujillo con mapa' },
+      { fromFrame: 700, toFrame: 835, step: 'Calculadora 2D', label: 'Metrado de cielo raso, Plano 2D en vivo y exportación PDF/Excel' },
     ],
   },
   edusync: {
@@ -130,9 +130,9 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
   },
   'catalogo-jieda': {
     id: 'catalogo-jieda',
-    durationInFrames: 1200, // 40s full Jieda + DECHY catalog -> product modal -> cart
-    clipFrames: 1080,
-    dualStartFrom: 680,
+    durationInFrames: 1050, // 35s clean zero-spinner Jieda + DECHY catalog walkthrough
+    clipFrames: 820,
+    dualStartFrom: 520,
     brand: 'DECHY · JIEDA',
     tagline: 'Catálogo completo conectado a stock y cotización.',
     introSub: 'De la portada de marca hasta filtros de 218 productos, detalle y carrito WhatsApp.',
@@ -163,10 +163,10 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
       isLight: false,
     },
     cues: [
-      { fromFrame: 190, toFrame: 380, step: 'JIEDA', label: 'Portada editorial y navegación por líneas de acabados' },
-      { fromFrame: 380, toFrame: 610, step: 'DECHY Web', label: 'Secciones Nosotros, Muestras gratis y catálogo completo' },
-      { fromFrame: 610, toFrame: 810, step: '218 Productos', label: 'Filtros instantáneos por Paredes, Pisos SPC y disponibilidad' },
-      { fromFrame: 810, toFrame: 1015, step: 'Carrito + QR', label: 'Modal de producto, agregar al carrito y cotización WhatsApp' },
+      { fromFrame: 180, toFrame: 320, step: 'JIEDA', label: 'Portada editorial y navegación por líneas de acabados' },
+      { fromFrame: 320, toFrame: 520, step: 'DECHY Web', label: 'Secciones Nosotros, Muestras gratis y catálogo completo' },
+      { fromFrame: 520, toFrame: 710, step: '218 Productos', label: 'Fotos reales, precios en soles y filtros por categoría' },
+      { fromFrame: 710, toFrame: 865, step: 'Cotización', label: 'Detalle de producto, disponibilidad y carrito WhatsApp' },
     ],
   },
   sicom: {

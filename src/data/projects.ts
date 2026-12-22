@@ -43,9 +43,10 @@ export const projects: Project[] = [
     image: '/images/showcases/dechy-admin-shipping.png',
     imageAlt: 'Módulo de logística internacional y mapa marítimo en el ERP de DECHY',
     realCaptures: [
-      { src: '/images/showcases/dechy-admin-inventory.png', title: 'Inventario General (SKUs, cajas y precios)', alt: 'Panel real de Inventario General de DECHY' },
+      { src: '/images/showcases/dechy-admin-dashboard.png', title: 'Panel Principal (KPIs y flujo de inventario)', alt: 'Panel principal del ERP de DECHY con KPIs y gráfico de entradas/salidas' },
+      { src: '/images/showcases/dechy-admin-inventory.png', title: 'Inventario General (SKUs, cajas y fotos)', alt: 'Panel real de Inventario General de DECHY' },
+      { src: '/images/showcases/dechy-admin-sunat.png', title: 'Bandeja SUNAT Producción (Facturas y Boletas)', alt: 'Módulo de emisión electrónica SUNAT en DECHY' },
       { src: '/images/showcases/dechy-admin-shipping.png', title: 'Logística China → Trujillo con mapa marítimo', alt: 'Seguimiento de contenedores y mapa Leaflet en DECHY' },
-      { src: '/images/showcases/dechy-1-calc-result.png', title: 'Calculadora Cielo Raso (m² y estructura)', alt: 'Resultados de metrado y costo estimado en DECHY' },
       { src: '/images/showcases/dechy-2-plano2d.png', title: 'Plano arquitectónico 2D automático', alt: 'Plano 2D de modulación y cortes generado en DECHY' },
       { src: '/images/showcases/dechy-3-materiales.png', title: 'Desglose de materiales + PDF/Excel', alt: 'Lista detallada de materiales y exportación en DECHY' },
     ],

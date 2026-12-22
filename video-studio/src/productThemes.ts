@@ -352,7 +352,7 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
     depthHeadline: 'De publicar en FilamentPHP al catálogo en vivo.',
     depthSub: 'Widgets en tiempo real, editor CMS, Wizard de pedidos PE y exportación Excel.',
     videoFile: 'recordings/gm-estilos-live.mp4',
-    secondaryImage: 'captures/gm-estilos-4-filament-cms.png',
+    secondaryImage: 'captures/gm-estilos-3b-filament-dark.png',
     liveUrl: 'github.com/Jeysson16/GManager',
     repoShort: 'github.com/Jeysson16/GManager',
     stack: ['PHP', 'Laravel 10', 'FilamentPHP 3', 'Livewire', 'MySQL'],
@@ -373,10 +373,10 @@ export const PRODUCT_COMMERCIALS: Record<ProductCommercialConfig['id'], ProductC
       isLight: true,
     },
     cues: [
-      { fromFrame: 175, toFrame: 315, step: 'Blog & Navegación', label: 'Portal renovado, navegación moderna y categorías tipo blog (/categories/{slug})' },
-      { fromFrame: 315, toFrame: 445, step: 'Catálogo Laravel', label: 'Directorio filtrable /servicios publicado al instante desde el CMS' },
-      { fromFrame: 445, toFrame: 605, step: 'FilamentPHP CMS', label: 'Panel /mantenimiento con widgets, RichEditor, slugs SEO y toggle is_public' },
-      { fromFrame: 605, toFrame: 735, step: 'OrderResource', label: 'Wizard de pedidos PE-xxxxxx, Repeater reactivo y exportación Excel (.xlsx)' },
+      { fromFrame: 175, toFrame: 310, step: 'Portal & Navegación', label: 'Portada renovada, categorías especializadas y navegación moderna' },
+      { fromFrame: 310, toFrame: 435, step: 'Catálogo tipo Blog', label: 'Buscador, filtros por categoría y fichas gestionadas desde Laravel' },
+      { fromFrame: 435, toFrame: 605, step: 'FilamentPHP 3', label: 'Panel administrativo con widgets, editor RichEditor y publicación directa' },
+      { fromFrame: 605, toFrame: 735, step: 'Pedidos & Materiales', label: 'Wizard de órdenes PE, inventario con color y exportación Excel (.xlsx)' },
     ],
   },
   'fitness-apis': {

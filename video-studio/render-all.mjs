@@ -17,7 +17,7 @@ const allItems = [
   { id: 'metalflow', stillFrame: 390 },
   { id: 'trackerfit-nutricion', stillFrame: 640 },
   { id: 'fitness-apis', stillFrame: 225 },
-  { id: 'gm-estilos', stillFrame: 240 },
+  { id: 'gm-estilos', stillFrame: 420 },
   { id: 'habitdial', stillFrame: 350 },
   { id: 'catalogo-jieda', stillFrame: 610 },
   { id: 'edusync', stillFrame: 860 },

@@ -123,11 +123,13 @@ const showcaseItems: ShowcaseItem[] = [
     posterUrl: '/videos/gm-estilos-poster.png',
     repoUrl: 'https://github.com/Jeysson16/GManager',
     screens: [
-      { src: '/images/showcases/gm-estilos-1-portal.png', caption: 'Portal renovado con navegación moderna y publicaciones por categoría (/categories/{slug})' },
-      { src: '/images/showcases/gm-estilos-2-blog.png', caption: 'Catálogo & Blog filtrable (/servicios) sincronizado al CMS de Laravel' },
-      { src: '/images/showcases/gm-estilos-3-filament-panel.png', caption: 'Panel FilamentPHP 3 (/mantenimiento) · Stats0verview, OrdersChart y MaterialsChart' },
-      { src: '/images/showcases/gm-estilos-4-filament-cms.png', caption: 'ServiceResource CMS · Editor RichEditor, slug SEO automático y toggle Visible Públicamente' },
-      { src: '/images/showcases/gm-estilos-5-pedidos.png', caption: 'OrderResource · Wizard de 2 pasos, Repeater reactivo y exportación Excel (.xlsx)' },
+      { src: '/images/showcases/gm-estilos-3-filament-panel.png', caption: 'FilamentPHP 3 real (Modo Oscuro) · Escritorio, métricas y gráficos de Materiales y Órdenes' },
+      { src: '/images/showcases/gm-estilos-3b-filament-light.png', caption: 'FilamentPHP 3 real (Modo Claro) · Cambio de tema nativo y widgets en vivo' },
+      { src: '/images/showcases/gm-estilos-4-filament-cms.png', caption: 'FilamentPHP CMS · Editor RichEditor real para publicar servicios al catálogo' },
+      { src: '/images/showcases/gm-estilos-5-materiales.png', caption: 'Inventario · Materiales con ColorColumn, unidad de medida y stock' },
+      { src: '/images/showcases/gm-estilos-5-pedidos.png', caption: 'Pedidos PE-xxxxxx · Seguimiento por estado, Wizard y exportación Excel (.xlsx)' },
+      { src: '/images/showcases/gm-estilos-1-portal.png', caption: 'Portal público renovado de GM Estilos · Servicios especializados para tu calzado' },
+      { src: '/images/showcases/gm-estilos-2-blog.png', caption: 'Catálogo tipo blog en Laravel con búsqueda y 6 especialidades filtrables' },
     ],
   },
   {

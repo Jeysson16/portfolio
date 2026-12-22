@@ -158,6 +158,73 @@ export const LaptopDisplay: React.FC<LaptopDisplayProps> = ({
   );
 };
 
+export const CleanStageViewport: React.FC<{
+  videoFile?: string;
+  imageFile?: string;
+  startFrom?: number;
+  clipFrames?: number;
+  width: number;
+  height: number;
+  scale?: number;
+  translateY?: number;
+  opacity?: number;
+  accentColor?: string;
+  objectFit?: 'cover' | 'contain';
+}> = ({
+  videoFile,
+  imageFile,
+  startFrom = 0,
+  clipFrames = 260,
+  width,
+  height,
+  scale = 1,
+  translateY = 0,
+  opacity = 1,
+  accentColor = '#38bdf8',
+  objectFit = 'cover',
+}) => (
+  <div
+    style={{
+      width,
+      height,
+      borderRadius: 16,
+      overflow: 'hidden',
+      background: '#090d16',
+      border: `1.5px solid ${accentColor}44`,
+      boxShadow: `0 28px 70px rgba(2, 6, 23, 0.36), 0 0 0 1px rgba(255,255,255,0.10) inset`,
+      transform: `translate3d(0, ${translateY}px, 0) scale(${scale})`,
+      opacity,
+      position: 'relative',
+      flexShrink: 0,
+    }}
+  >
+    {videoFile ? (
+      <Loop durationInFrames={clipFrames}>
+        <OffthreadVideo
+          src={staticFile(videoFile)}
+          startFrom={startFrom}
+          muted
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit,
+          }}
+        />
+      </Loop>
+    ) : imageFile ? (
+      <Img
+        src={staticFile(imageFile)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit,
+          objectPosition: 'top center',
+        }}
+      />
+    ) : null}
+  </div>
+);
+
 interface StudioPhoneProps {
   image: string;
   width: number;

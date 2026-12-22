@@ -18,6 +18,12 @@ const allItems = [
   { id: 'catalogo-jieda', stillFrame: 915 },
   { id: 'sicom', stillFrame: 615 },
   { id: 'vivegood', stillFrame: 525 },
+  { id: 'etral', stillFrame: 765 },
+  { id: 'habitdial', stillFrame: 585 },
+  { id: 'gm-estilos', stillFrame: 465 },
+  { id: 'trackerfit-nutricion', stillFrame: 640 },
+  { id: 'fitness-apis', stillFrame: 555 },
+  { id: 'emprende-esperanza', stillFrame: 525 },
   { id: 'showreel', stillFrame: 150 },
 ];
 const cliFilter = process.argv.slice(2);

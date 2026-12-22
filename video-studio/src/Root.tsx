@@ -2,6 +2,7 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { ProductCommercial } from './compositions/ProductCommercial';
 import { MobileSuiteShowcase } from './compositions/MobileSuiteShowcase';
+import { TrackerFitNutrition } from './compositions/TrackerFitNutrition';
 import { Showreel } from './compositions/Showreel';
 import { PRODUCT_COMMERCIALS, type ProductCommercialConfig } from './productThemes';
 
@@ -65,6 +66,23 @@ export const RemotionRoot: React.FC = () => {
         id="mobile-suite-linkedin"
         component={MobileSuiteShowcase}
         durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
+
+      <Composition
+        id="trackerfit-nutricion-landscape"
+        component={TrackerFitNutrition}
+        durationInFrames={720}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="trackerfit-nutricion-linkedin"
+        component={TrackerFitNutrition}
+        durationInFrames={720}
         fps={30}
         width={1080}
         height={1350}

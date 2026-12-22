@@ -9,6 +9,7 @@ import {
 } from 'remotion';
 import { FONT_CLEAN, FONT_MONO, PRODUCT_COMMERCIALS, type ProductCommercialConfig } from '../productThemes';
 import { LaptopDisplay } from '../components/StudioMockups';
+import { LowerThirdCard, StudioBackdrop, TopStudioHud } from '../components/StudioMotionDecor';
 
 export type ProductCommercialProps = {
   projectId: ProductCommercialConfig['id'];
@@ -42,30 +43,17 @@ export const ProductCommercial: React.FC<ProductCommercialProps> = ({ projectId 
         overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          width: isPortrait ? 720 : 880,
-          height: isPortrait ? 720 : 880,
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${palette.orbA} 0%, transparent 68%)`,
-          top: -220 + Math.sin(frame / 45) * 35,
-          left: -160 + Math.cos(frame / 55) * 45,
-          filter: 'blur(36px)',
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          width: isPortrait ? 640 : 780,
-          height: isPortrait ? 640 : 780,
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${palette.orbB} 0%, transparent 68%)`,
-          bottom: -240 - Math.sin(frame / 50) * 30,
-          right: -140,
-          filter: 'blur(40px)',
-        }}
-      />
+      <StudioBackdrop palette={palette} isPortrait={isPortrait} />
+
+      {frame >= introLen - 8 && frame < outroStart && (
+        <TopStudioHud
+          brand={cfg.brand}
+          stack={cfg.stack}
+          palette={palette}
+          isPortrait={isPortrait}
+          progress={frame / durationInFrames}
+        />
+      )}
 
       <Sequence from={0} durationInFrames={introLen}>
         <BrandIntro cfg={cfg} isPortrait={isPortrait} durationInFrames={introLen} />
@@ -124,22 +112,30 @@ const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean; 
     >
       <div
         style={{
-          fontSize: isPortrait ? 20 : 18,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 10,
+          padding: '9px 20px',
+          borderRadius: 999,
+          background: palette.accentSoft,
+          border: `1px solid ${palette.accent}44`,
+          fontSize: isPortrait ? 18 : 15,
           fontWeight: 800,
-          letterSpacing: '0.24em',
+          letterSpacing: '0.2em',
           color: palette.accent,
           textTransform: 'uppercase',
           opacity: s1,
           transform: `translateY(${interpolate(s1, [0, 1], [16, 0])}px)`,
         }}
       >
+        <span style={{ width: 8, height: 8, borderRadius: 99, background: palette.accent, boxShadow: `0 0 12px ${palette.accent}` }} />
         {cfg.brand}
       </div>
       <h1
         style={{
-          margin: '18px 0 0',
-          fontSize: isPortrait ? 72 : 68,
-          fontWeight: 800,
+          margin: '20px 0 0',
+          fontSize: isPortrait ? 72 : 66,
+          fontWeight: 900,
           lineHeight: 1.03,
           letterSpacing: '-0.045em',
           maxWidth: isPortrait ? 920 : 980,
@@ -149,10 +145,19 @@ const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean; 
       >
         {cfg.tagline}
       </h1>
+      <div
+        style={{
+          marginTop: 22,
+          width: interpolate(s2, [0, 1], [0, 140]),
+          height: 4,
+          borderRadius: 99,
+          background: `linear-gradient(90deg, transparent, ${palette.accent}, transparent)`,
+        }}
+      />
       <p
         style={{
-          margin: '22px 0 0',
-          fontSize: isPortrait ? 27 : 23,
+          margin: '18px 0 0',
+          fontSize: isPortrait ? 26 : 22,
           lineHeight: 1.45,
           color: palette.muted,
           maxWidth: 780,
@@ -162,6 +167,24 @@ const BrandIntro: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean; 
       >
         {cfg.introSub}
       </p>
+      <div style={{ marginTop: 26, display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', opacity: s2 }}>
+        {cfg.stack.slice(0, 4).map((tech) => (
+          <span
+            key={tech}
+            style={{
+              padding: '7px 15px',
+              borderRadius: 999,
+              background: palette.isLight ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.07)',
+              border: `1px solid ${palette.isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.16)'}`,
+              fontSize: isPortrait ? 16 : 13,
+              fontWeight: 700,
+              color: palette.text,
+            }}
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -201,9 +224,10 @@ const LiveWalkthroughAct: React.FC<{
   const sheenProgress = interpolate(frame, [6, 56], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   const globalFrame = frame + globalOffset;
-  const activeCue = cfg.cues.find((c) => globalFrame >= c.fromFrame && globalFrame < c.toFrame);
+  const activeCueIndex = cfg.cues.findIndex((c) => globalFrame >= c.fromFrame && globalFrame < c.toFrame);
+  const activeCue = activeCueIndex >= 0 ? cfg.cues[activeCueIndex] : undefined;
   const cueLocal = activeCue ? globalFrame - activeCue.fromFrame : 0;
-  const cueSpring = spring({ frame: cueLocal, fps, config: { damping: 14 } });
+  const cueProgress = activeCue ? cueLocal / Math.max(1, activeCue.toFrame - activeCue.fromFrame) : 0;
 
   return (
     <AbsoluteFill style={{ opacity: exit, justifyContent: 'center', alignItems: 'center', perspective: 1600 }}>
@@ -258,42 +282,16 @@ const LiveWalkthroughAct: React.FC<{
       />
 
       {activeCue && toFront > 0.7 && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: isPortrait ? 115 : 26,
-            left: '50%',
-            transform: `translateX(-50%) translateY(${interpolate(cueSpring, [0, 1], [24, 0])}px)`,
-            opacity: cueSpring,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 12,
-            padding: isPortrait ? '16px 26px' : '11px 22px',
-            borderRadius: 999,
-            background: palette.pillBg,
-            color: palette.pillText,
-            boxShadow: '0 20px 50px rgba(15,23,42,0.28)',
-            maxWidth: isPortrait ? '90%' : '86%',
-            zIndex: 25,
-          }}
-        >
-          <span
-            style={{
-              padding: '4px 11px',
-              borderRadius: 99,
-              background: palette.accent,
-              color: palette.accentText,
-              fontSize: isPortrait ? 14 : 12,
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              flexShrink: 0,
-            }}
-          >
-            {activeCue.step}
-          </span>
-          <span style={{ fontSize: isPortrait ? 20 : 16, fontWeight: 600 }}>{activeCue.label}</span>
-        </div>
+        <LowerThirdCard
+          step={activeCue.step}
+          label={activeCue.label}
+          cueIndex={activeCueIndex}
+          totalCues={cfg.cues.length}
+          cueProgress={cueProgress}
+          cueLocalFrame={cueLocal}
+          palette={palette}
+          isPortrait={isPortrait}
+        />
       )}
     </AbsoluteFill>
   );
@@ -319,7 +317,7 @@ const DualDepthAct: React.FC<{ cfg: ProductCommercialConfig; isPortrait: boolean
     <AbsoluteFill
       style={{
         opacity: exit,
-        padding: isPortrait ? '110px 52px' : '54px 64px',
+        padding: isPortrait ? '132px 52px 80px' : '76px 64px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',

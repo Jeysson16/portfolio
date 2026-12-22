@@ -25,24 +25,24 @@ const showcaseItems: ShowcaseItem[] = [
     id: 'showreel',
     label: 'Showreel Real 2026',
     title: 'Showreel · Proyectos Reales en Producción',
-    subtitle: 'Recorrido animado en 3D (30 s) por mis soluciones reales funcionando: DECHY 2D, EduSync + IA, Catálogos, ViveGood y Suite Flutter.',
+    subtitle: 'Recorrido animado en 3D (30 s) por mis soluciones reales funcionando: DECHY ERP 2D, EduSync + IA, SICOM Angular, Catálogos y Suite Flutter.',
     duration: '0:30',
     stack: ['Angular', 'TypeScript', 'React', 'Astro', 'Flutter', 'Gemini AI'],
     videoUrl: '/videos/showreel.mp4',
     posterUrl: '/videos/showreel-poster.png',
     repoUrl: 'https://github.com/Jeysson16',
     screens: [
-      { src: '/images/showcases/dechy-2-plano2d.png', caption: 'DECHY · Plano 2D generado en vivo en la calculadora de cielo raso' },
-      { src: '/images/showcases/edusync-4-faculty.png', caption: 'EduSync · Portal Docente con analítica de notas y asistencia' },
-      { src: '/images/showcases/dechy-cat-2-productos.png', caption: 'Catálogo DECHY · 218 productos conectados a stock real' },
-      { src: '/images/showcases/vivegood-1-hero.png', caption: 'ViveGood · Ecosistema de hábitos saludables impulsado por IA' },
+      { src: '/images/showcases/dechy-admin-dashboard.png', caption: 'DECHY · ERP administrativo con KPIs, SUNAT, envíos y Plano 2D' },
+      { src: '/images/showcases/etral-3-mrp.png', caption: 'ETRAL · Gemelo Digital Industrial y Planificación MRP' },
+      { src: '/images/showcases/trackerfit-nutri-1-dashboard.png', caption: 'TrackerFit · Entrenamiento híbrido + Nutrición IA & INS Perú' },
+      { src: '/images/showcases/habitdial-1-astrolabe.png', caption: 'HabitDial · Astrolabio Circadiano 24h en React 19' },
     ],
   },
   {
     id: 'dechy',
     label: 'DECHY · ERP Completo',
     title: 'DECHY · Inventario, SUNAT, Envíos y Calculadora 2D',
-    subtitle: 'Recorrido completo (0:34): Panel Admin, Sucursales, Inventario, Ventas POS, SUNAT Producción, Contenedores China→Trujillo con mapa, Calculadora y Plano 2D.',
+    subtitle: 'Recorrido completo (0:34): Panel Admin, Sucursales, Inventario con fotos, Ventas POS, SUNAT Producción, Contenedores China→Trujillo y Plano 2D.',
     duration: '0:34',
     stack: ['React', 'TypeScript', 'Firebase', 'SUNAT', 'Leaflet'],
     videoUrl: '/videos/dechy.mp4',
@@ -59,9 +59,113 @@ const showcaseItems: ShowcaseItem[] = [
     ],
   },
   {
+    id: 'etral',
+    label: 'ETRAL · Gemelo Digital',
+    title: 'ETRAL · Control de Planta, MRP y Simulación Industrial',
+    subtitle: 'Recorrido completo (0:30): Órdenes CECO, Planificación MRP con stock de seguridad, solicitudes de compra por fase, indicadores y simulación.',
+    duration: '0:30',
+    stack: ['React', 'Supabase', 'MRP', 'Digital Twin', 'ExcelJS'],
+    videoUrl: '/videos/etral.mp4',
+    posterUrl: '/videos/etral-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/etral-backoffice',
+    liveUrl: 'https://etral-backoffice.vercel.app',
+    screens: [
+      { src: '/images/showcases/etral-1-overview.png', caption: 'Inicio · Situación operativa de planta, 11 órdenes CECO y 34 materiales' },
+      { src: '/images/showcases/etral-3-mrp.png', caption: 'Planificación MRP · Stock físico, reposición, stock de seguridad y compra sugerida' },
+      { src: '/images/showcases/etral-5-simulacion.png', caption: 'Solicitudes y compras sincronizadas a la próxima fase de cada CECO' },
+    ],
+  },
+  {
+    id: 'trackerfit-nutricion',
+    label: 'TrackerFit · Nutrición IA',
+    title: 'TrackerFit · Entrenamiento, Escáner y Nutrición IA',
+    subtitle: 'Presentación 3D móvil (0:24): Rutinas híbridas, Dashboard TDEE & Macros, Food Logger, Escáner Nutri-Score, AI Food Log con Gemini y Micronutrientes.',
+    duration: '0:24',
+    stack: ['Flutter', 'Dart', 'Gemini AI', 'INS Perú', 'Nutri-Score'],
+    videoUrl: '/videos/trackerfit-nutricion.mp4',
+    posterUrl: '/videos/trackerfit-nutricion-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/TrackerFit',
+    screens: [
+      { src: '/images/projects/trackerfit.webp', caption: 'Entrenamiento híbrido · Programas, biblioteca de ejercicios e historial' },
+      { src: '/images/showcases/trackerfit-nutri-1-dashboard.png', caption: 'Dashboard Nutricional · TDEE (2,450 kcal), proteínas, grasas, carbs y tendencia' },
+      { src: '/images/showcases/trackerfit-nutri-2-logger.png', caption: 'Food Logger diario con búsqueda avanzada y Quick Log' },
+      { src: '/images/showcases/trackerfit-nutri-3-scanner.png', caption: 'Escáner de códigos de barras con clasificación Nutri-Score' },
+      { src: '/images/showcases/trackerfit-nutri-4-ai-log.png', caption: 'AI Food Log · Captura por foto o descripción con desglose automático' },
+      { src: '/images/showcases/trackerfit-nutri-7-micros.png', caption: 'Análisis detallado de 14 vitaminas y 10 minerales esenciales' },
+    ],
+  },
+  {
+    id: 'fitness-apis',
+    label: 'APIs Ejercicios + Alimentos',
+    title: 'API Exercises (1,324) + Alimentos INS (1,081) + Gemini Vision',
+    subtitle: 'Recorrido real (0:23): Servicio desplegado con 1,324 ejercicios (fotos y GIFs), Tablas Peruanas INS (1,081 alimentos) y backend FastAPI + Gemini.',
+    duration: '0:23',
+    stack: ['Node.js', 'Python', 'FastAPI', 'Gemini Vision', 'Vercel'],
+    videoUrl: '/videos/fitness-apis.mp4',
+    posterUrl: '/videos/fitness-apis-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/api-exercises',
+    liveUrl: 'https://api-exercises-silk.vercel.app',
+    screens: [
+      { src: '/images/showcases/api-exercises-1-catalogo.png', caption: 'API Exercises Live · 1,324 ejercicios filtrables con fotos anatómicas y GIFs' },
+      { src: '/images/showcases/api-exercises-2-piernas.png', caption: 'Consulta en vivo por grupo muscular (Piernas, Glúteos, Espalda, Pecho)' },
+      { src: '/images/showcases/api-alimentos-1-ins.png', caption: 'Tablas Peruanas INS · 1,081 alimentos con kcal, proteína, carbs y grasas' },
+      { src: '/images/showcases/api-alimentos-2-gemini.png', caption: 'AI NutriVision (FastAPI + Gemini 1.5 Flash) · Respuesta JSON estructurada' },
+    ],
+  },
+  {
+    id: 'gm-estilos',
+    label: 'GM Estilos · Laravel ERP',
+    title: 'GM Estilos · Gestión y Servicios para Calzado (Filament 3)',
+    subtitle: 'Recorrido completo (0:20): Portal comercial de servicios de calzado, panel administrativo Filament 3, gráficos de materiales y órdenes PE con Excel.',
+    duration: '0:20',
+    stack: ['PHP', 'Laravel 10', 'Filament 3', 'Livewire', 'MySQL'],
+    videoUrl: '/videos/gm-estilos.mp4',
+    posterUrl: '/videos/gm-estilos-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/GManager',
+    screens: [
+      { src: '/images/showcases/gm-estilos-1-portal.png', caption: 'Portal comercial GM Estilos · Servicios especializados para calzado' },
+      { src: '/images/showcases/gm-estilos-2-panel.png', caption: 'Panel Filament 3 · KPIs, OrdersChart y consumo de materiales' },
+      { src: '/images/showcases/gm-estilos-3-pedidos.png', caption: 'OrderResource · Pedidos PE-xxxxxx, estados y exportación a Excel' },
+    ],
+  },
+  {
+    id: 'habitdial',
+    label: 'HabitDial · Astrolabio 24h',
+    title: 'HabitDial · Astrolabio Circadiano de Hábitos y Energía',
+    subtitle: 'Recorrido real (0:24): Reloj radial interactivo 24h, cronotipos biológicos, alertas de pico de energía, agenda, entrenamiento y diario por voz.',
+    duration: '0:24',
+    stack: ['React 19', 'TypeScript', 'Framer Motion', 'Capacitor'],
+    videoUrl: '/videos/habitdial.mp4',
+    posterUrl: '/videos/habitdial-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/HabitDial',
+    screens: [
+      { src: '/images/showcases/habitdial-1-astrolabe.png', caption: 'Astrolabio Circadiano 24h con alineación automática por cronotipo' },
+      { src: '/images/showcases/habitdial-2-agenda.png', caption: 'Agenda del día sincronizada con arcos editables' },
+      { src: '/images/showcases/habitdial-3-workout.png', caption: 'Registro de entrenamiento con series, cargas y volumen total (3,440 kg)' },
+      { src: '/images/showcases/habitdial-4-journal.png', caption: 'Diario & Notas con dictado inteligente por voz' },
+    ],
+  },
+  {
+    id: 'catalogo-jieda',
+    label: 'DECHY & JIEDA · Catálogos',
+    title: 'Catálogos Comerciales DECHY & JIEDA (218 Productos)',
+    subtitle: 'Recorrido completo (0:35): Portadas Jieda y DECHY, Nosotros, Muestras gratis, 218 productos con fotos y precios reales y carrito WhatsApp.',
+    duration: '0:35',
+    stack: ['Astro', 'React', 'Firebase', 'E-commerce'],
+    videoUrl: '/videos/catalogo-jieda.mp4',
+    posterUrl: '/videos/catalogo-jieda-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/catalogo-dechy',
+    liveUrl: 'https://catalogo-dechy.vercel.app',
+    screens: [
+      { src: '/images/showcases/jieda-1-hero.png', caption: 'Portada comercial JIEDA · Materiales que inspiran diseño' },
+      { src: '/images/showcases/dechy-cat-1-hero.png', caption: 'Escaparate DECHY con líneas de producto y buscador instantáneo' },
+      { src: '/images/showcases/dechy-cat-2-productos.png', caption: 'Grilla real de 218 productos con fotos, categorías y precios en soles' },
+    ],
+  },
+  {
     id: 'edusync',
     label: 'EduSync · Completo + IA',
-    title: 'EduSync · Smart Classroom & Tutor IA (Completo)',
+    title: 'EduSync · Smart Classroom & Tutor Gemini AI',
     subtitle: 'Recorrido integral (0:43): Landing, Student Portal (Dashboard, Asistencia, Tareas, Apuntes, Exámenes, Avisos, Gemini AI) y Faculty Portal completo.',
     duration: '0:43',
     stack: ['React', 'TypeScript', 'Gemini AI', 'Analytics'],
@@ -78,7 +182,7 @@ const showcaseItems: ShowcaseItem[] = [
   {
     id: 'sicom',
     label: 'SICOM · Angular Chat',
-    title: 'SICOM · Mensajería Corporativa Angular + SignalR',
+    title: 'SICOM · Mensajería Corporativa Angular 19 + SignalR',
     subtitle: 'Recorrido completo (0:25): Login corporativo, Chat Angular 19 en vivo, 3 canales, traducción integrada, nuevo chat y módulo Admin.',
     duration: '0:25',
     stack: ['Angular', 'TypeScript', '.NET', 'SignalR', 'JWT'],
@@ -92,27 +196,26 @@ const showcaseItems: ShowcaseItem[] = [
     ],
   },
   {
-    id: 'catalogo-jieda',
-    label: 'Catálogos Jieda / DECHY',
-    title: 'Catálogos Comerciales Jieda & DECHY (Completo)',
-    subtitle: 'Recorrido completo (0:35): Jieda Hero y catálogo, DECHY Nosotros/Muestras, 218 productos con fotos y precios reales, filtros y cotización WhatsApp.',
-    duration: '0:35',
-    stack: ['Astro', 'React', 'Firebase', 'E-commerce'],
-    videoUrl: '/videos/catalogo-jieda.mp4',
-    posterUrl: '/videos/catalogo-jieda-poster.png',
-    repoUrl: 'https://github.com/Jeysson16/catalogo-astro',
-    liveUrl: 'https://catalogo-dechy.vercel.app',
+    id: 'emprende-esperanza',
+    label: 'EmprendeEsperanza · Mapa',
+    title: 'EmprendeEsperanza · Marketplace Geolocalizado',
+    subtitle: 'Recorrido real (0:22): Acceso invitado, mapa Leaflet interactivo de La Esperanza con rubros comerciales y vista multiplataforma Expo Web.',
+    duration: '0:22',
+    stack: ['React Native', 'Expo Web', 'TypeScript', 'Leaflet'],
+    videoUrl: '/videos/emprende-esperanza.mp4',
+    posterUrl: '/videos/emprende-esperanza-poster.png',
+    repoUrl: 'https://github.com/Jeysson16/EmprendeEsperanza',
+    liveUrl: 'https://emprende-esperanza.vercel.app',
     screens: [
-      { src: '/images/showcases/jieda-1-hero.png', caption: 'Portada comercial JIEDA · Materiales que inspiran diseño' },
-      { src: '/images/showcases/dechy-cat-1-hero.png', caption: 'Escaparate DECHY con líneas de producto y buscador instantáneo' },
-      { src: '/images/showcases/dechy-cat-2-productos.png', caption: 'Grilla real de 218 productos con categorías, stock y precios en soles' },
+      { src: '/images/showcases/emprende-1-landing.png', caption: 'Portada de EmprendeEsperanza con acceso instantáneo como invitado' },
+      { src: '/images/showcases/emprende-2-mapa.png', caption: 'Mapa interactivo Leaflet con bodegas, panaderías y negocios locales' },
     ],
   },
   {
     id: 'vivegood',
     label: 'ViveGood + IA',
     title: 'ViveGood · Hábitos Saludables con IA (Completo)',
-    subtitle: 'Recorrido completo (0:22) de principio a fin por la web oficial: Inicio, Acerca de, Características IA, Descarga APK y Contacto.',
+    subtitle: 'Recorrido completo (0:22) por la web oficial: Inicio, Acerca de, Características IA, Descarga APK y Contacto.',
     duration: '0:22',
     stack: ['Flutter', 'BLoC', 'Supabase', 'Google AI'],
     videoUrl: '/videos/vivegood.mp4',
@@ -128,7 +231,7 @@ const showcaseItems: ShowcaseItem[] = [
     id: 'mobile-suite',
     label: 'Suite Mobile Flutter',
     title: "Apps Flutter Reales · D' Gilberth, JeyTracker & TrackerFit",
-    subtitle: 'Presentación en 3D de 3 aplicaciones móviles reales: pedidos de restaurante, productividad offline-first y rutinas híbridas.',
+    subtitle: 'Presentación en 3D (0:20) de 3 aplicaciones móviles reales: pedidos de restaurante, productividad offline-first y rutinas híbridas.',
     duration: '0:20',
     stack: ['Flutter', 'Dart', 'Firebase', 'BLoC', 'SQLite'],
     videoUrl: '/videos/mobile-suite.mp4',
@@ -291,41 +394,44 @@ export const VideoShowcaseGallery = () => {
           </p>
           <span className="text-xs text-zinc-500">{showcaseItems.length} videos</span>
         </div>
-        {showcaseItems.map((item, idx) => {
-          const isSelected = item.id === active.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleSelectProject(item.id)}
-              className={`group flex items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
-                isSelected
-                  ? 'border-[#c6ff45] bg-[#c6ff45]/10'
-                  : 'border-white/10 bg-[#101311] hover:border-white/25 hover:bg-white/[0.04]'
-              }`}
-            >
-              <span
-                className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${
+        <div className="flex max-h-[650px] flex-col gap-2.5 overflow-y-auto pr-1">
+          {showcaseItems.map((item, idx) => {
+            const isSelected = item.id === active.id;
+            const num = String(idx + 1).padStart(2, '0');
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectProject(item.id)}
+                className={`group flex items-start gap-3.5 rounded-2xl border p-3.5 text-left transition ${
                   isSelected
-                    ? 'border-[#c6ff45] bg-[#c6ff45] text-[#09100a]'
-                    : 'border-white/15 bg-black/30 text-white group-hover:border-[#c6ff45]'
+                    ? 'border-[#c6ff45] bg-[#c6ff45]/10'
+                    : 'border-white/10 bg-[#101311] hover:border-white/25 hover:bg-white/[0.04]'
                 }`}
               >
-                <Play size={14} className="translate-x-[1px]" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-400">
-                    0{idx + 1} · {item.label}
-                  </span>
-                  <span className="font-mono text-[11px] text-[#c6ff45]">{item.duration}</span>
+                <span
+                  className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${
+                    isSelected
+                      ? 'border-[#c6ff45] bg-[#c6ff45] text-[#09100a]'
+                      : 'border-white/15 bg-black/30 text-white group-hover:border-[#c6ff45]'
+                  }`}
+                >
+                  <Play size={13} className="translate-x-[1px]" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-400">
+                      {num} · {item.label}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#c6ff45]">{item.duration}</span>
+                  </div>
+                  <p className="mt-0.5 truncate text-sm font-semibold text-white">{item.title}</p>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">{item.stack.join(' · ')}</p>
                 </div>
-                <p className="mt-1 truncate text-sm font-semibold text-white">{item.title}</p>
-                <p className="mt-1 line-clamp-1 text-xs text-zinc-400">{item.stack.join(' · ')}</p>
-              </div>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CaseMedia } from '../../components/CaseMedia';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+interface Props { project: Project; next: Project; }
+const { project, next } = Astro.props;
+---
+
+<Layout title={`${project.title} | Jeysson Sánchez`} description={project.shortDescription}>
+  <article class="case-page">
+    <a class="back-link" href="/#projects"><span aria-hidden="true">←</span> Volver a proyectos</a>
+    <header class="case-heading">
+      <p class="section-label">{project.eyebrow}</p>
+      <h1>{project.title}<span class="heading-dot">.</span></h1>
+      <p>{project.shortDescription}</p>
+      <div class="case-heading-actions">
+        {project.demoUrl && <a class="primary-action" href={project.demoUrl} target="_blank" rel="noreferrer">Visitar producto <span aria-hidden="true">↗</span></a>}
+        <a class="secondary-action" href={project.repoUrl} target="_blank" rel="noreferrer">Ver código <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <CaseMedia project={project} client:load />
+    <div class="case-story">
+      <div><p class="section-label">Contexto del proyecto</p><h2>La solución</h2></div>
+      <div class="case-story-copy">
+        <p>{project.fullDescription}</p>
+        <div class="outcome-box"><span class="eyebrow">Resultado</span><p>{project.outcome}</p></div>
+        {project.metrics && <div class="case-metrics">{project.metrics.map((metric) => <div><span>{metric.label}</span><strong>{metric.value}</strong></div>)}</div>}
+        <div class="tag-list">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+      </div>
+    </div>
+    <a class="next-case" href={`/proyectos/${next.id}`}>
+      <span><span class="section-label">Siguiente proyecto</span><strong>{next.title}</strong></span><span class="case-arrow" aria-hidden="true">↗</span>
+    </a>
+  </article>
+</Layout>

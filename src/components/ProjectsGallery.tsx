@@ -1,23 +1,68 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Grid2X2, List, Search, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { projects } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
-import { ProjectModal } from './ProjectModal';
-import { projects, type Project } from '../data/projects';
 
 const filters = ['Todos', 'Freelance', 'Web', 'Mobile', 'IA'] as const;
-export const ProjectsGallery = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<(typeof filters)[number]>('Todos');
+type Filter = typeof filters[number];
+
+export function ProjectsGallery() {
+  const [filter, setFilter] = useState<Filter>('Todos');
+  const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
-  const filtered = useMemo(() => filter === 'Todos' ? projects : projects.filter((project) => project.category === filter), [filter]);
-  const visible = expanded ? filtered : filtered.slice(0, 6);
-  return <>
-    <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-      <div className="flex flex-wrap gap-2">{filters.map((item) => <button key={item} onClick={() => { setFilter(item); setExpanded(false); }} className={`rounded-full border px-4 py-2 text-sm font-medium transition ${filter === item ? 'border-[#c6ff45] bg-[#c6ff45] text-[#09100a]' : 'border-white/10 text-zinc-400 hover:border-white/30 hover:text-white'}`}>{item}</button>)}</div>
-      <p className="text-sm text-zinc-500">{filtered.length} proyectos</p>
-    </div>
-    <motion.div layout className="grid gap-5 md:grid-cols-2">{visible.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onClick={setSelectedProject}/>)}</motion.div>
-    {filtered.length > 6 && <div className="mt-10 flex justify-center"><button onClick={() => setExpanded(!expanded)} className="rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-white transition hover:border-[#c6ff45] hover:bg-[#c6ff45] hover:text-[#09100a]">{expanded ? 'Mostrar selección' : `Ver los ${filtered.length} proyectos`}</button></div>}
-    <AnimatePresence>{selectedProject && <ProjectModal project={selectedProject} isOpen onClose={() => setSelectedProject(null)}/>}</AnimatePresence>
-  </>;
-};
+  const [view, setView] = useState<'grid' | 'list'>('grid');
+  const reduced = useReducedMotion();
+  const filtered = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase('es');
+    return projects.filter((project) =>
+      (filter === 'Todos' || project.category === filter) &&
+      (!term || [project.title, project.eyebrow, project.category, ...project.tags].join(' ').toLocaleLowerCase('es').includes(term))
+    );
+  }, [filter, query]);
+  const visible = expanded || view === 'list' ? filtered : filtered.slice(0, 6);
+
+  return (
+    <>
+      <div className="gallery-toolbar">
+        <div className="filter-list" aria-label="Filtrar proyectos">
+          {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item}
+            className={filter === item ? 'filter-chip active' : 'filter-chip'}
+            onClick={() => { setFilter(item); setExpanded(false); }}>{item}</button>)}
+        </div>
+        <div className="gallery-tools">
+          <label className="search-box">
+            <Search size={17} />
+            <input value={query} onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
+              placeholder="Buscar proyecto" aria-label="Buscar proyecto o tecnología" />
+            {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpiar búsqueda"><X size={15} /></button>}
+          </label>
+          <div className="view-switch" aria-label="Vista de proyectos">
+            <button type="button" onClick={() => setView('grid')} aria-pressed={view === 'grid'} aria-label="Vista de cuadrícula"><Grid2X2 size={17} /></button>
+            <button type="button" onClick={() => setView('list')} aria-pressed={view === 'list'} aria-label="Vista de lista"><List size={18} /></button>
+          </div>
+        </div>
+      </div>
+      <p className="gallery-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'proyecto' : 'proyectos'}</p>
+      {visible.length ? (
+        <div className={`work-grid work-grid--${view}`}>
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visible.map((project, index) => (
+              <motion.div key={project.id} layout={!reduced} className={view === 'grid' && index === 0 ? 'work-item work-item--lead' : 'work-item'}
+                initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }} transition={{ duration: .25 }}>
+                <ProjectCard project={project} index={index} lead={view === 'grid' && index === 0} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      ) : <div className="empty-state"><p>No hay proyectos que coincidan con la búsqueda.</p>
+        <button type="button" className="case-link" onClick={() => { setFilter('Todos'); setQuery(''); }}>Limpiar filtros</button></div>}
+      {filtered.length > 6 && view === 'grid' && <div className="gallery-more">
+        <button type="button" className="secondary-action" onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Mostrar selección' : `Ver los ${filtered.length} proyectos`}
+        </button>
+      </div>}
+    </>
+  );
+}

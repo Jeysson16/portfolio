@@ -1,31 +1,21 @@
 ---
+import { FeaturedProjects } from './FeaturedProjects';
 ---
 
-<section class="relative grid min-h-[78vh] items-center gap-14 py-16 lg:grid-cols-[1.2fr_.8fr] lg:py-24">
-  <div>
-    <div class="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#c6ff45]"><span class="h-2 w-2 animate-pulse rounded-full bg-[#c6ff45]"></span> Abierto a oportunidades remotas</div>
-    <p class="mb-6 text-sm font-medium text-zinc-500">Jeysson Sánchez · Perú</p>
-    <h1 class="max-w-4xl text-[clamp(3.4rem,9vw,7.6rem)] font-semibold leading-[.88] tracking-[-0.075em] text-white">Frontend que <span class="text-[#c6ff45]">mueve</span> el negocio.</h1>
-    <p class="mt-9 max-w-xl text-lg leading-8 text-zinc-400">Desarrollador frontend especializado en Angular y TypeScript. Construyo interfaces claras, componentes reutilizables y aplicaciones conectadas a APIs. Complemento mi trabajo con React y experiencia en backend para llevar productos completos a producción.</p>
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a href="#demos" class="inline-flex items-center gap-2 rounded-full bg-[#c6ff45] px-6 py-3.5 text-sm font-bold text-[#09100a] transition hover:bg-white">Ver showreel y demos <span aria-hidden="true">▶</span></a>
-      <a href="#projects" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-bold text-white transition hover:border-[#c6ff45] hover:text-[#c6ff45]">Proyectos <span aria-hidden="true">↓</span></a>
-      <a href="https://github.com/Jeysson16" target="_blank" rel="noreferrer" class="rounded-full border border-white/15 px-6 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/5">GitHub</a>
+<section class="hero-section" id="inicio">
+  <div class="hero-copy">
+    <p class="hero-kicker"><span class="signal-dot"></span> Disponible para trabajo remoto</p>
+    <p class="hero-name">Jeysson Sánchez <span> / </span> Perú</p>
+    <h1>Frontend que<br /> <span>mueve</span> el<br /> negocio.</h1>
+    <p class="hero-description">Desarrollador frontend especializado en Angular y TypeScript. Creo interfaces claras y productos conectados a APIs, con experiencia en React y desarrollo full stack.</p>
+    <div class="hero-actions">
+      <a class="primary-action" href="#projects">Explorar proyectos <span aria-hidden="true">↗</span></a>
+      <a class="secondary-action" href="#demos"><span class="play-outline" aria-hidden="true">▶</span> Ver demos</a>
     </div>
   </div>
-
-  <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-    <div class="absolute -inset-8 -z-10 rounded-full bg-[#c6ff45]/10 blur-3xl"></div>
-    <div class="overflow-hidden rounded-[2rem] border border-white/15 bg-[#151916] p-3 shadow-2xl shadow-black/40">
-      <div class="relative overflow-hidden rounded-[1.3rem]">
-        <img src="/images/perfil.webp" alt="Jeysson Sánchez" class="aspect-[4/4.8] w-full object-cover grayscale-[20%]" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#101310] via-transparent to-transparent"></div>
-        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-          <div><p class="text-xs font-bold uppercase tracking-[0.15em] text-[#c6ff45]">Construyendo</p><p class="mt-1 text-lg font-semibold text-white">Productos digitales completos</p></div>
-          <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-black">↗</span>
-        </div>
-      </div>
-    </div>
-    <div class="absolute -left-7 top-[16%] rounded-2xl border border-white/15 bg-[#151916]/95 px-4 py-3 shadow-xl backdrop-blur"><p class="text-[.65rem] font-bold uppercase tracking-widest text-zinc-500">Especialidad</p><p class="mt-1 font-semibold text-white">Angular + TypeScript</p></div>
+  <FeaturedProjects client:load />
+  <div class="hero-foot">
+    <span><span class="foot-line"></span> Especialidad: Angular + TypeScript</span>
+    <a href="#projects">Desplázate para explorar <span aria-hidden="true">↓</span></a>
   </div>
 </section>

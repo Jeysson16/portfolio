@@ -1,36 +1,53 @@
 ---
 const navItems = [
-  { name: 'Perfil', url: '#about' },
-  { name: 'Trayectoria', url: '#experience' },
-  { name: 'Soluciones', url: '#solutions' },
-  { name: 'Demos', url: '#demos' },
-  { name: 'Proyectos', url: '#projects' },
+  { name: 'Proyectos', url: '/#projects' },
+  { name: 'Demos', url: '/#demos' },
+  { name: 'Perfil', url: '/#about' },
+  { name: 'Experiencia', url: '/#experience' },
 ];
 ---
 
-<header class="site-header fixed top-0 z-50 w-full px-4 py-4 md:px-6" id="navbar">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#0c100d]/80 px-4 py-3 backdrop-blur-xl sm:px-6">
-    <a href="/" class="text-sm font-bold tracking-[-.05em] text-white">JEYSSON<span class="text-[#c6ff45]">.DEV</span></a>
-    <div class="hidden items-center gap-1 lg:flex">{navItems.map((item) => <a href={item.url} data-nav-link class="nav-link rounded-full px-3 py-2 text-sm font-medium text-zinc-400 transition">{item.name}</a>)}</div>
-    <a href="mailto:contact@jeysson.dev" class="rounded-full border border-white/15 px-3 py-2 text-xs font-bold text-white transition hover:border-[#c6ff45] hover:text-[#c6ff45] sm:px-4">Hablemos <span aria-hidden="true">↗</span></a>
+<header class="site-header" id="navbar">
+  <nav class="nav-shell" aria-label="Navegación principal">
+    <a href="/" class="brand" aria-label="Jeysson Sánchez, inicio">
+      <span class="brand-mark" aria-hidden="true">J<span>.</span></span>
+      <span>JEYSSON<span class="brand-accent">.DEV</span></span>
+    </a>
+    <div class="desktop-nav">
+      {navItems.map((item) => <a href={item.url} class="nav-link" data-nav-link>{item.name}</a>)}
+    </div>
+    <div class="nav-actions">
+      <a class="contact-link" href="/#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+      <details class="mobile-nav">
+        <summary aria-label="Abrir menú"><span></span><span></span></summary>
+        <div class="mobile-nav-menu">
+          {navItems.map((item) => <a href={item.url}>{item.name}</a>)}
+        </div>
+      </details>
+    </div>
   </nav>
 </header>
 
 <script>
-  const navbar = document.getElementById('navbar');
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-  const sections = links.map((link) => document.querySelector(link.hash)).filter(Boolean) as HTMLElement[];
-  const setActiveLink = (id: string) => {
-    links.forEach((link) => link.classList.toggle('is-active', link.hash === `#${id}`));
+  const setupNavigation = () => {
+    const navbar = document.getElementById('navbar');
+    const menu = navbar?.querySelector<HTMLDetailsElement>('.mobile-nav');
+    menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
+    const update = () => {
+      navbar?.classList.toggle('header-scrolled', window.scrollY > 24);
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+      let active = '';
+      if (location.pathname === '/') {
+        for (const link of links) {
+          const section = document.querySelector<HTMLElement>(new URL(link.href).hash);
+          if (section && section.getBoundingClientRect().top < window.innerHeight * .35) active = new URL(link.href).hash;
+        }
+      } else if (location.pathname.startsWith('/proyectos/')) active = '#projects';
+      links.forEach((link) => link.classList.toggle('is-active', new URL(link.href).hash === active));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', update), { once: true });
   };
-  const updateHeader = () => navbar?.classList.toggle('header-scrolled', window.scrollY > 30);
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visible) setActiveLink((visible.target as HTMLElement).id);
-  }, { rootMargin: '-34% 0px -52% 0px', threshold: [0, .2, .5] });
-
-  sections.forEach((section) => observer.observe(section));
-  links.forEach((link) => link.addEventListener('click', () => setActiveLink(link.hash.slice(1))));
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
+  document.addEventListener('astro:page-load', setupNavigation);
 </script>

@@ -213,6 +213,7 @@ export interface MobileAppItem {
   headline: string;
   detail: string;
   image: string;
+  videoFile?: string;
   stack: string[];
   accent: AccentKey;
   repoShort: string;
@@ -223,10 +224,11 @@ export const MOBILE_APPS: MobileAppItem[] = [
     id: 'restoflow',
     name: "RestoFlow · D' Gilberth",
     eyebrow: 'OPERACIÓN DE RESTAURANTE',
-    headline: 'Carta digital y toma de pedidos rápida para sala y delivery',
-    detail: 'Menú visual en tiempo real, precios claros y flujo optimizado en Flutter + Firebase.',
-    image: 'captures/restoflow.webp',
-    stack: ['Flutter', 'Firebase', 'Clean Architecture'],
+    headline: 'Carta Sliver, pantalla de carga animada y carrito deslizable',
+    detail: 'Logo giratorio con burbujas, banners promocionales, categorías Brasas/Parrillas/Criollos y carrito interactivo en Flutter + Firebase.',
+    image: 'captures/restoflow-real-2-menu.png',
+    videoFile: 'recordings/restoflow-real-live.mp4',
+    stack: ['Flutter', 'Firebase', 'Sliver UI', 'Clean Architecture'],
     accent: 'orange',
     repoShort: 'github.com/Jeysson16/AppPedidosRestaurant',
   },
@@ -243,12 +245,13 @@ export const MOBILE_APPS: MobileAppItem[] = [
   },
   {
     id: 'trackerfit',
-    name: 'TrackerFit',
-    eyebrow: 'ENTRENAMIENTO HÍBRIDO',
-    headline: 'Programas de fuerza y seguimiento semanal de rutinas',
-    detail: 'Calendario semanal, biblioteca de rutinas e historial de entrenamientos en móvil.',
-    image: 'captures/trackerfit.webp',
-    stack: ['Flutter', 'Dart', 'Mobile UX'],
+    name: 'TrackerFit · NutriApp IA',
+    eyebrow: 'MULTI-DEPORTE + NUTRICIÓN 2026',
+    headline: 'Calistenia + Karate Kumite, mesociclos y 1,081 alimentos INS',
+    detail: 'Versión 2026 en vivo: rutinas activas, vista semanal combinada, NutriApp con macros y chat rápido Gemini IA.',
+    image: 'captures/trackerfit-real-1-tracker.png',
+    videoFile: 'recordings/trackerfit-real-live.mp4',
+    stack: ['Flutter', 'Riverpod', 'Firebase', 'Gemini AI'],
     accent: 'pink',
     repoShort: 'github.com/Jeysson16/TrackerFit',
   },

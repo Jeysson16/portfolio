@@ -3,10 +3,11 @@ import { Composition } from 'remotion';
 import { ProductCommercial } from './compositions/ProductCommercial';
 import { MobileSuiteShowcase } from './compositions/MobileSuiteShowcase';
 import { TrackerFitNutrition } from './compositions/TrackerFitNutrition';
+import { ViveGoodAppShowcase } from './compositions/ViveGoodAppShowcase';
 import { Showreel } from './compositions/Showreel';
 import { PRODUCT_COMMERCIALS, type ProductCommercialConfig } from './productThemes';
 
-const PRODUCT_IDS = Object.keys(PRODUCT_COMMERCIALS) as ProductCommercialConfig['id'][];
+const PRODUCT_IDS = (Object.keys(PRODUCT_COMMERCIALS) as ProductCommercialConfig['id'][]).filter((id) => id !== 'vivegood');
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -55,9 +56,26 @@ export const RemotionRoot: React.FC = () => {
       })}
 
       <Composition
+        id="vivegood-landscape"
+        component={ViveGoodAppShowcase}
+        durationInFrames={660}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="vivegood-linkedin"
+        component={ViveGoodAppShowcase}
+        durationInFrames={660}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
+
+      <Composition
         id="mobile-suite-landscape"
         component={MobileSuiteShowcase}
-        durationInFrames={600}
+        durationInFrames={630}
         fps={30}
         width={1280}
         height={720}
@@ -65,7 +83,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="mobile-suite-linkedin"
         component={MobileSuiteShowcase}
-        durationInFrames={600}
+        durationInFrames={630}
         fps={30}
         width={1080}
         height={1350}

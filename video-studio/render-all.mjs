@@ -23,8 +23,8 @@ const allItems = [
   { id: 'edusync', stillFrame: 860 },
   { id: 'sicom', stillFrame: 250 },
   { id: 'emprende-esperanza', stillFrame: 245 },
-  { id: 'vivegood', stillFrame: 250 },
-  { id: 'mobile-suite', stillFrame: 500 },
+  { id: 'vivegood', stillFrame: 575 },
+  { id: 'mobile-suite', stillFrame: 550 },
   { id: 'showreel', stillFrame: 150 },
 ];
 const cliFilter = process.argv.slice(2);

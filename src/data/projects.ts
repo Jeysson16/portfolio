@@ -209,6 +209,7 @@ export const projects: Project[] = [
     screen: ['Blog & Navegación', 'FilamentPHP 3 CMS', 'Pedidos & Excel'],
     tags: ['PHP', 'Laravel 10', 'FilamentPHP 3', 'Livewire', 'MySQL'],
     repoUrl: 'https://github.com/Jeysson16/GManager',
+    demoUrl: 'https://gm-estilos-2026.azurewebsites.net',
     accent: 'orange',
     featured: true,
   },

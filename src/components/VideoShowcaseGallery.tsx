@@ -167,6 +167,7 @@ const showcaseItems: ShowcaseItem[] = [
     videoUrl: '/videos/gm-estilos.mp4',
     posterUrl: '/videos/gm-estilos-poster.png',
     repoUrl: 'https://github.com/Jeysson16/GManager',
+    liveUrl: 'https://gm-estilos-2026.azurewebsites.net',
     screens: [
       { src: '/images/showcases/gm-estilos-3-filament-panel.png', caption: 'FilamentPHP 3 real (Modo Oscuro) · Escritorio, métricas y gráficos de Materiales y Órdenes' },
       { src: '/images/showcases/gm-estilos-3b-filament-light.png', caption: 'FilamentPHP 3 real (Modo Claro) · Cambio de tema nativo y widgets en vivo' },

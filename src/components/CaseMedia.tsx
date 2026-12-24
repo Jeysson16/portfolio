@@ -49,14 +49,20 @@ export function CaseMedia({ project }: { project: Project }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [zoomed, items.length]);
 
-  if (!current) return <ProjectArtwork project={project} variant="detail" />;
+  if (!current) {
+    return (
+      <div style={{ viewTransitionName: `project-media-${project.id}` }}>
+        <ProjectArtwork project={project} variant="detail" />
+      </div>
+    );
+  }
 
   const renderMedia = (large: boolean) => current.kind === 'video'
     ? <video key={current.src} src={current.src} poster={current.poster} controls playsInline preload="metadata" className="case-media-file" />
     : <img src={current.src} alt={current.alt ?? current.title} className="case-media-file" />;
 
   return (
-    <div className="case-media">
+    <div className="case-media" style={{ viewTransitionName: `project-media-${project.id}` }}>
       <div className="case-stage">
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.div key={current.src} custom={direction}

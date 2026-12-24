@@ -18,16 +18,16 @@ const { project, next } = Astro.props;
     <a class="back-link" href="/#projects"><span aria-hidden="true">←</span> Volver a proyectos</a>
     <header class="case-heading">
       <p class="section-label">{project.eyebrow}</p>
-      <h1>{project.title}<span class="heading-dot">.</span></h1>
+      <h1 transition:name={`project-title-${project.id}`}>{project.title}<span class="heading-dot">.</span></h1>
       <p>{project.shortDescription}</p>
       <div class="case-heading-actions">
-        {project.demoUrl && <a class="primary-action" href={project.demoUrl} target="_blank" rel="noreferrer">Visitar producto <span aria-hidden="true">↗</span></a>}
+        {project.demoUrl && <a class="primary-action" href={project.demoUrl} target="_blank" rel="noreferrer">Visitar demo <span aria-hidden="true">↗</span></a>}
         <a class="secondary-action" href={project.repoUrl} target="_blank" rel="noreferrer">Ver código <span aria-hidden="true">↗</span></a>
       </div>
     </header>
     <CaseMedia project={project} client:load />
     <div class="case-story">
-      <div><p class="section-label">Contexto del proyecto</p><h2>La solución</h2></div>
+      <div><p class="section-label">Detalles</p><h2>Descripción</h2></div>
       <div class="case-story-copy">
         <p>{project.fullDescription}</p>
         <div class="outcome-box"><span class="eyebrow">Resultado</span><p>{project.outcome}</p></div>

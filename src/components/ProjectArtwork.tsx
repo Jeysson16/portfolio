@@ -11,12 +11,6 @@ export function ProjectArtwork({ project, variant = 'card', eager = false }: Art
   return (
     <div className={`project-art project-art--${variant} art-${project.accent}`} aria-hidden="true">
       <div className="art-grid" />
-      {variant !== 'card' && (
-        <>
-          <div className="art-orbit art-orbit-one" />
-          <div className="art-orbit art-orbit-two" />
-        </>
-      )}
       <div className="art-window">
         <div className="art-window-bar">
           <span className="art-window-dots"><i /><i /><i /></span>

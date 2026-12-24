@@ -7,7 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props { title: string; description?: string; }
-const { title, description = 'Portafolio de Jeysson Sánchez, desarrollador frontend especializado en Angular y TypeScript, con experiencia en React y backend. Abierto a oportunidades remotas desde Perú.' } = Astro.props;
+const { title, description = 'Portafolio de Jeysson Sánchez, desarrollador Full Stack y Frontend especializado en Angular, TypeScript, React, Java, .NET y APIs REST.' } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,7 +24,7 @@ const { title, description = 'Portafolio de Jeysson Sánchez, desarrollador fron
   <body class="bg-[#0a0e0a] text-white antialiased">
     <div class="page-grid fixed inset-0 -z-10"></div>
     <Header />
-    <main class="mx-auto w-full max-w-7xl px-6 pt-24 md:px-8">
+    <main class="mx-auto w-full max-w-[1440px] px-5 pt-24 md:px-8">
       <slot />
     </main>
     <Footer />

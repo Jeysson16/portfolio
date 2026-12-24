@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Grid2X2, List, Search, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { projects } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
 
@@ -12,7 +11,7 @@ export function ProjectsGallery() {
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
   const [view, setView] = useState<'grid' | 'list'>('grid');
-  const reduced = useReducedMotion();
+
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase('es');
     return projects.filter((project) =>
@@ -20,49 +19,76 @@ export function ProjectsGallery() {
       (!term || [project.title, project.eyebrow, project.category, ...project.tags].join(' ').toLocaleLowerCase('es').includes(term))
     );
   }, [filter, query]);
-  const visible = expanded || view === 'list' ? filtered : filtered.slice(0, 6);
+
+  const visible = expanded || view === 'list' ? filtered : filtered.slice(0, 8);
 
   return (
     <>
       <div className="gallery-toolbar">
         <div className="filter-list" aria-label="Filtrar proyectos">
-          {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item}
-            className={filter === item ? 'filter-chip active' : 'filter-chip'}
-            onClick={() => { setFilter(item); setExpanded(false); }}>{item}</button>)}
+          {filters.map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={filter === item}
+              className={filter === item ? 'filter-chip active' : 'filter-chip'}
+              onClick={() => { setFilter(item); setExpanded(false); }}
+            >
+              {item}
+            </button>
+          ))}
         </div>
         <div className="gallery-tools">
           <label className="search-box">
             <Search size={17} />
-            <input value={query} onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
-              placeholder="Buscar proyecto" aria-label="Buscar proyecto o tecnología" />
-            {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpiar búsqueda"><X size={15} /></button>}
+            <input
+              value={query}
+              onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
+              placeholder="Buscar proyecto"
+              aria-label="Buscar proyecto o tecnología"
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery('')} aria-label="Limpiar búsqueda">
+                <X size={15} />
+              </button>
+            )}
           </label>
           <div className="view-switch" aria-label="Vista de proyectos">
-            <button type="button" onClick={() => setView('grid')} aria-pressed={view === 'grid'} aria-label="Vista de cuadrícula"><Grid2X2 size={17} /></button>
-            <button type="button" onClick={() => setView('list')} aria-pressed={view === 'list'} aria-label="Vista de lista"><List size={18} /></button>
+            <button type="button" onClick={() => setView('grid')} aria-pressed={view === 'grid'} aria-label="Vista de cuadrícula">
+              <Grid2X2 size={17} />
+            </button>
+            <button type="button" onClick={() => setView('list')} aria-pressed={view === 'list'} aria-label="Vista de lista">
+              <List size={18} />
+            </button>
           </div>
         </div>
       </div>
-      <p className="gallery-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'proyecto' : 'proyectos'}</p>
+      <p className="gallery-count" aria-live="polite">
+        {filtered.length} {filtered.length === 1 ? 'proyecto' : 'proyectos'}
+      </p>
       {visible.length ? (
         <div className={`work-grid work-grid--${view}`}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project, index) => (
-              <motion.div key={project.id} layout={!reduced} className={view === 'grid' && index === 0 ? 'work-item work-item--lead' : 'work-item'}
-                initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }} transition={{ duration: .25 }}>
-                <ProjectCard project={project} index={index} lead={view === 'grid' && index === 0} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+          {visible.map((project, index) => (
+            <div key={project.id} className="work-item">
+              <ProjectCard project={project} index={index} />
+            </div>
+          ))}
         </div>
-      ) : <div className="empty-state"><p>No hay proyectos que coincidan con la búsqueda.</p>
-        <button type="button" className="case-link" onClick={() => { setFilter('Todos'); setQuery(''); }}>Limpiar filtros</button></div>}
-      {filtered.length > 6 && view === 'grid' && <div className="gallery-more">
-        <button type="button" className="secondary-action" onClick={() => setExpanded(!expanded)}>
-          {expanded ? 'Mostrar selección' : `Ver los ${filtered.length} proyectos`}
-        </button>
-      </div>}
+      ) : (
+        <div className="empty-state">
+          <p>No hay proyectos que coincidan con la búsqueda.</p>
+          <button type="button" className="case-link" onClick={() => { setFilter('Todos'); setQuery(''); }}>
+            Limpiar filtros
+          </button>
+        </div>
+      )}
+      {filtered.length > 8 && view === 'grid' && (
+        <div className="gallery-more">
+          <button type="button" className="secondary-action" onClick={() => setExpanded(!expanded)}>
+            {expanded ? 'Mostrar menos' : `Ver todos (${filtered.length})`}
+          </button>
+        </div>
+      )}
     </>
   );
 }

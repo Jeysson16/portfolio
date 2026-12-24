@@ -55,7 +55,7 @@ const showcaseItems: ShowcaseItem[] = [
     category: 'Web & ERP',
     accent: '#c6ff45',
     title: 'Showreel · Proyectos Reales en Producción',
-    subtitle: 'Recorrido animado en 3D (30 s) por mis soluciones reales funcionando: DECHY ERP 2D, EduSync + IA, SICOM Angular, Catálogos y Suite Flutter.',
+    subtitle: 'Resumen de 30 segundos con proyectos reales en producción: DECHY ERP, EduSync, SICOM en Angular, catálogos web y apps Flutter.',
     duration: '0:30',
     stack: ['Angular', 'TypeScript', 'React', 'Astro', 'Flutter', 'Gemini AI'],
     videoUrl: '/videos/showreel.mp4',
@@ -161,7 +161,7 @@ const showcaseItems: ShowcaseItem[] = [
     category: 'Web & ERP',
     accent: '#f59e0b',
     title: 'GM Estilos · Catálogo tipo Blog en Laravel + Panel FilamentPHP 3',
-    subtitle: 'Recorrido completo 2K (0:28): Portal y navegación renovados, catálogo filtrable tipo blog (/servicios), panel FilamentPHP 3 con RichEditor CMS y Wizard de pedidos PE.',
+    subtitle: 'Portal comercial, catálogo tipo blog (/servicios), panel administrativo en FilamentPHP 3 con RichEditor y gestión de pedidos PE.',
     duration: '0:28',
     stack: ['PHP', 'Laravel 10', 'FilamentPHP 3', 'Livewire', 'MySQL'],
     videoUrl: '/videos/gm-estilos.mp4',
@@ -304,7 +304,7 @@ const showcaseItems: ShowcaseItem[] = [
     category: 'Mobile',
     accent: '#818cf8',
     title: "Apps Flutter Reales · D' Gilberth, JeyTracker & TrackerFit 2026",
-    subtitle: "Presentación 2K en vivo (0:21): D' Gilberth con carga animada y carta Sliver, JeyTracker offline-first y la versión 2026 de TrackerFit Multi-Deporte + NutriApp.",
+    subtitle: "D' Gilberth con carga animada y carta Sliver, JeyTracker offline-first y TrackerFit Multi-Deporte con NutriApp.",
     duration: '0:21',
     stack: ['Flutter', 'Dart', 'Firebase', 'BLoC', 'Riverpod'],
     videoUrl: '/videos/mobile-suite.mp4',
@@ -529,7 +529,7 @@ export const VideoShowcaseGallery = () => {
                 className={mode === 'video' ? 'is-active' : ''}
               >
                 <Film size={14} />
-                <span>Video 2K</span>
+                <span>Video</span>
               </button>
               <button
                 type="button"
@@ -629,7 +629,7 @@ export const VideoShowcaseGallery = () => {
 
               {/* Top-Right Resolution Telemetry */}
               <div className={`cinema-stage-chip ${showControls ? 'is-visible' : ''}`}>
-                <span>2K QHD</span>
+                <span>Demo</span>
                 <span>·</span>
                 <span>{playbackRate}x</span>
               </div>

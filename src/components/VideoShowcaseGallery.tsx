@@ -14,9 +14,9 @@ import {
   Maximize2,
   Pause,
   Play,
+  Repeat,
   SkipBack,
   SkipForward,
-  Sparkles,
   Volume2,
   VolumeX,
   X,
@@ -50,11 +50,11 @@ interface ShowcaseItem {
 const showcaseItems: ShowcaseItem[] = [
   {
     id: 'showreel',
-    label: 'Showreel Real 2026',
-    badge: 'Showreel 2026',
+    label: 'Resumen 2026',
+    badge: 'Resumen 2026',
     category: 'Web & ERP',
     accent: '#c6ff45',
-    title: 'Showreel · Proyectos Reales en Producción',
+    title: 'Resumen · Proyectos en Producción',
     subtitle: 'Resumen de 30 segundos con proyectos reales en producción: DECHY ERP, EduSync, SICOM en Angular, catálogos web y apps Flutter.',
     duration: '0:30',
     stack: ['Angular', 'TypeScript', 'React', 'Astro', 'Flutter', 'Gemini AI'],
@@ -550,10 +550,10 @@ export const VideoShowcaseGallery = () => {
                 type="button"
                 onClick={() => setAutoAdvance((v) => !v)}
                 className={`cinema-util-btn ${autoAdvance ? 'is-on' : ''}`}
-                title="Reproducir automáticamente el siguiente demo al finalizar"
+                title="Pasar automáticamente al siguiente demo al finalizar"
               >
-                <Sparkles size={13} />
-                <span>Auto-next</span>
+                <Repeat size={13} />
+                <span>Reproducción continua</span>
               </button>
             )}
             <button
@@ -571,7 +571,7 @@ export const VideoShowcaseGallery = () => {
         {/* Interactive Viewport */}
         <div
           ref={stageRef}
-          className="cinema-viewport"
+          className={`cinema-viewport ${mode === 'screens' ? 'is-screens' : ''}`}
           onMouseEnter={() => setIsHoveringStage(true)}
           onMouseLeave={() => {
             setIsHoveringStage(false);
@@ -808,13 +808,10 @@ export const VideoShowcaseGallery = () => {
         <div className="cinema-info-bar">
           <div className="cinema-info-copy">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="eyebrow">{active.label}</span>
-              <span className="text-xs text-zinc-500">·</span>
-              <span className="mono-label">{active.category}</span>
+              <span className="eyebrow">{active.category}</span>
             </div>
             <h3>{active.title}</h3>
-            <p>{active.subtitle}</p>
-            <div className="tag-list mt-3">
+            <div className="tag-list mt-2">
               {active.stack.map((tech) => (
                 <span key={tech}>{tech}</span>
               ))}

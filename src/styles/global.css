@@ -66,7 +66,7 @@ body { isolation: isolate; }
 .hero-kicker, .eyebrow, .mono-label, .hero-name, .section-label { font-weight: 700; }
 .hero-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid rgba(198,255,69,.26); border-radius: 100px; color: var(--lime); background: rgba(198,255,69,.06); font-size: 12px; }
 .signal-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px #c6ff4520; }
-.hero-name { margin: 24px 0 11px; color: #e0e7dc; font-size: 16px; letter-spacing: -.025em; }
+.hero-name { margin: 0 0 12px; color: #e0e7dc; font-size: 16px; letter-spacing: -.025em; }
 .hero-name span { color: #758272; }
 .hero-copy h1 { color: #f4f6ef; font-size: clamp(3.6rem,6.3vw,6.65rem); font-weight: 600; line-height: .93; letter-spacing: -.078em; }
 .hero-copy h1 span, .heading-dot { color: var(--lime); }

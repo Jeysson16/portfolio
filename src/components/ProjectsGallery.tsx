@@ -22,7 +22,7 @@ export function ProjectsGallery() {
     );
   }, [filter, query]);
 
-  const visible = expanded || view === 'list' ? filtered : filtered.slice(0, 8);
+  const visible = expanded || view === 'list' ? filtered : filtered.slice(0, 6);
 
   return (
     <>
@@ -93,7 +93,7 @@ export function ProjectsGallery() {
           </button>
         </div>
       )}
-      {filtered.length > 8 && view === 'grid' && (
+      {filtered.length > 6 && view === 'grid' && (
         <div className="gallery-more">
           <button type="button" className="secondary-action" onClick={() => setExpanded(!expanded)}>
             {expanded ? 'Mostrar menos' : `Ver todos (${filtered.length})`}

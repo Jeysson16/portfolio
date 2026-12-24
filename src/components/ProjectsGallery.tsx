@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Grid2X2, List, Search, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { projects } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
 
@@ -11,6 +12,7 @@ export function ProjectsGallery() {
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
   const [view, setView] = useState<'grid' | 'list'>('grid');
+  const reduced = useReducedMotion();
 
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase('es');
@@ -68,11 +70,20 @@ export function ProjectsGallery() {
       </p>
       {visible.length ? (
         <div className={`work-grid work-grid--${view}`}>
-          {visible.map((project, index) => (
-            <div key={project.id} className="work-item">
-              <ProjectCard project={project} index={index} />
-            </div>
-          ))}
+          <AnimatePresence initial={false}>
+            {visible.map((project, index) => (
+              <motion.div
+                key={project.id}
+                className="work-item"
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ProjectCard project={project} index={index} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       ) : (
         <div className="empty-state">

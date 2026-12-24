@@ -33,21 +33,62 @@ const navItems = [
     const navbar = document.getElementById('navbar');
     const menu = navbar?.querySelector<HTMLDetailsElement>('.mobile-nav');
     menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
-    const update = () => {
-      navbar?.classList.toggle('header-scrolled', window.scrollY > 24);
-      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-      let active = '';
-      if (location.pathname === '/') {
-        for (const link of links) {
-          const section = document.querySelector<HTMLElement>(new URL(link.href).hash);
-          if (section && section.getBoundingClientRect().top < window.innerHeight * .35) active = new URL(link.href).hash;
-        }
-      } else if (location.pathname.startsWith('/proyectos/')) active = '#projects';
-      links.forEach((link) => link.classList.toggle('is-active', new URL(link.href).hash === active));
+
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+    const linkMap = links.map((link) => ({
+      link,
+      hash: new URL(link.href).hash,
+    }));
+
+    const setActive = (hash: string) => {
+      for (const item of linkMap) {
+        item.link.classList.toggle('is-active', item.hash === hash);
+      }
     };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', update), { once: true });
+
+    let scrolled = false;
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const next = window.scrollY > 24;
+        if (next !== scrolled) {
+          scrolled = next;
+          navbar?.classList.toggle('header-scrolled', next);
+        }
+      });
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (location.pathname === '/') {
+      const sections = linkMap
+        .map((item) => ({ hash: item.hash, el: document.querySelector<HTMLElement>(item.hash) }))
+        .filter((s): s is { hash: string; el: HTMLElement } => Boolean(s.el));
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (visible?.target.id) setActive(`#${visible.target.id}`);
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => observer?.observe(s.el));
+    } else if (location.pathname.startsWith('/proyectos/')) {
+      setActive('#projects');
+    }
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('scroll', onScroll);
+        if (rafId) window.cancelAnimationFrame(rafId);
+        observer?.disconnect();
+      },
+      { once: true }
+    );
   };
   document.addEventListener('astro:page-load', setupNavigation);
 </script>
